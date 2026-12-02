@@ -53,6 +53,10 @@
 "en": "“Raising the Clear Radiance”",
 "g": "cece0b6a2e"
 },
+"“全新开放”": {
+"en": "“Brand-New Opening”",
+"g": "cece0b6a2e"
+},
 "“共光华”": {
 "en": "“Sharing the Glory”",
 "g": "cece0b6a2e"
@@ -121,6 +125,10 @@
 "en": "“Noble Lineage”",
 "g": "cece0b6a2e"
 },
+"“边界感”": {
+"en": "“Sense of Boundaries”",
+"g": "cece0b6a2e"
+},
 "“还不走？”": {
 "en": "\"Aren't you leaving yet?\"",
 "g": "cece0b6a2e"
@@ -161,6 +169,10 @@
 "en": "On the next attack, the character will instead drive the mount forward, <@ba.vup>gently</> pushing away any target it comes into contact with and dealing Physical damage equal to the <@ba.vup>{atk_scale:0%}</>ATK.",
 "g": "cece0b6a2e"
 },
+"下次攻击的攻击力提升至<@ba.vup>{atk_scale:0%}</>，且触发的特性额外治疗一个目标": {
+"en": "The ATK of the next attack is increased to<@ba.vup>{atk_scale:0%}</> [value], and the triggered Trait heals one additional target.",
+"g": "cece0b6a2e"
+},
 "下次攻击的攻击力提升至<@ba.vup>{atk_scale:0%}</>，同时攻击2个目标并对目标施加<$ba.triggereffect>触发型效果</>（不叠加，优先选择未持有该效果的目标）：受到法术伤害时，额外受到相当于佩德洛<@ba.vup>{debuff_atk_scale:0%}</>攻击力的法术伤害": {
 "en": "The ATK of the next attack is increased to [value]<@ba.vup>{atk_scale:0%}</>. It targets two targets simultaneously and applies <$ba.triggereffect>a triggered effect</> to them (this effect does not stack; priority is given to targets that do not already have this effect): When the target takes Arts damage, it takes additional Arts damage equal to Pedro's <@ba.vup>{debuff_atk_scale:0%}</>ATK.",
 "g": "cece0b6a2e"
@@ -183,6 +195,10 @@
 },
 "与海为敌": {
 "en": "Taking on the Sea",
+"g": "cece0b6a2e"
+},
+"严霜之下": {
+"en": "Beneath the Biting Frost",
 "g": "cece0b6a2e"
 },
 "中坚高级干员调用凭证": {
@@ -247,6 +263,10 @@
 },
 "伞下乘荫": {
 "en": "Seeking Shade Under an Umbrella",
+"g": "cece0b6a2e"
+},
+"低语时光": {
+"en": "Whispered Moments",
 "g": "cece0b6a2e"
 },
 "作战指导录像": {
@@ -329,6 +349,10 @@
 "en": "Redeployment Time: 6 seconds",
 "g": "cece0b6a2e"
 },
+"冰原信使/IX": {
+"en": "Messenger of the Ice Fields/IX",
+"g": "cece0b6a2e"
+},
 "冲蚀": {
 "en": "Erosion",
 "g": "cece0b6a2e"
@@ -343,6 +367,10 @@
 },
 "出发的勇气": {
 "en": "The Courage to Set Out",
+"g": "cece0b6a2e"
+},
+"初旬的信物": {
+"en": "A Token from the Renature of the Month",
 "g": "cece0b6a2e"
 },
 "制镜基本功·α": {
@@ -377,6 +405,34 @@
 "en": "Cooperative Defense Spells",
 "g": "cece0b6a2e"
 },
+"卡尔顿一箩筐": {
+"en": "A whole bunch of Carltons",
+"g": "cece0b6a2e"
+},
+"卡尔顿被击倒时撞向周围的随机敌人，使其每0.1秒受到莫菲丝攻击力10%的法术伤害（持续0.5秒，不可叠加）；卡尔顿对敌人造成伤害时，使莫菲丝无视其0.8法术抗性（最多叠加15层）": {
+"en": "When Carlton is knocked down, he collides with random nearby enemies, causing them to take 10% of Morpheus's ATK as Arts damage every 0.1 seconds (lasts 0.5 seconds, cannot stack);When Carlton deals damage to an enemy, Morpheus ignores 0.8 of that enemy’s RES (up to 15 stacks).",
+"g": "cece0b6a2e"
+},
+"卡尔顿被击倒时撞向周围的随机敌人，使其每0.1秒受到莫菲丝攻击力13%的法术伤害（持续0.5秒，不可叠加）；卡尔顿对敌人造成伤害时，使莫菲丝无视其0.9法术抗性（最多叠加15层）": {
+"en": "When Carlton is knocked down, he collides with random nearby enemies, causing them to take 13% of Morpheus's ATK as Arts damage every 0.1 seconds (lasts 0.5 seconds, cannot stack);When Carlton deals damage to an enemy, Morpheus ignores 0.9 of that enemy’s RES (up to 15 stacks).",
+"g": "cece0b6a2e"
+},
+"卡尔顿被击倒时撞向周围的随机敌人，使其每0.1秒受到莫菲丝攻击力14%<@ba.talpu>（+4%）</>的法术伤害（持续0.5秒，不可叠加）；卡尔顿对敌人造成伤害时，使莫菲丝无视其1<@ba.talpu>（+0.2）</>法术抗性（最多叠加18<@ba.talpu>（+3）</>层）": {
+"en": "When Carlton is knocked down, he collides with random nearby enemies, causing them to take 14% <@ba.talpu>(+4%)</> of Morpheus's ATK as Arts damage every 0.1 seconds (lasts 0.5 seconds, cannot stack);When Carlton deals damage to an enemy, Morpheus ignores 1 <@ba.talpu>(+0.2)</> of that enemy’s RES (up to 18 <@ba.talpu>(+3)</> stacks).",
+"g": "cece0b6a2e"
+},
+"卡尔顿被击倒时撞向周围的随机敌人，使其每0.1秒受到莫菲丝攻击力15%的法术伤害（持续0.5秒，不可叠加）；卡尔顿对敌人造成伤害时，使莫菲丝无视其1法术抗性（最多叠加15层）": {
+"en": "When Carlton is knocked down, he collides with random nearby enemies, causing them to take 15% of Morpheus's ATK as Arts damage every 0.1 seconds (lasts 0.5 seconds, cannot stack); when Carlton deals damage to an enemy, Morpheus ignores 1 point of that enemy's RES (stacks up to 15 times).",
+"g": "cece0b6a2e"
+},
+"卡尔顿被击倒时撞向周围的随机敌人，使其每0.1秒受到莫菲丝攻击力17%<@ba.talpu>（+4%）</>的法术伤害（持续0.5秒，不可叠加）；卡尔顿对敌人造成伤害时，使莫菲丝无视其1.1<@ba.talpu>（+0.2）</>法术抗性（最多叠加18<@ba.talpu>（+3）</>层）": {
+"en": "When Carlton is knocked down, he collides with random nearby enemies, causing them to take 17% <@ba.talpu>(+4%)</> of Morpheus's ATK as Arts damage every 0.1 seconds (lasts 0.5 seconds, cannot stack);When Carlton deals damage to an enemy, Morpheus ignores 1.1 <@ba.talpu>(+0.2)</> of that enemy’s RES (up to 18 <@ba.talpu>(+3)</> stacks).",
+"g": "cece0b6a2e"
+},
+"卡尔顿被击倒时撞向周围的随机敌人，使其每0.1秒受到莫菲丝攻击力19%<@ba.talpu>（+4%）</>的法术伤害（持续0.5秒，不可叠加）；卡尔顿对敌人造成伤害时，使莫菲丝无视其1.2<@ba.talpu>（+0.2）</>法术抗性（最多叠加18<@ba.talpu>（+3）</>层）": {
+"en": "When Carlton is knocked down, he collides with random nearby enemies, causing them to take 19% <@ba.talpu>(+4%)</> of Morpheus's ATK as Arts damage every 0.1 seconds (lasts 0.5 seconds, non-stackable);When Carlton deals damage to an enemy, Morpheus ignores 1.2 <@ba.talpu>(+0.2)</> of that enemy’s RES (up to 18 <@ba.talpu>(+3)</> stacks).",
+"g": "cece0b6a2e"
+},
 "卫戍时装回顾展": {
 "en": "Garrison Fashion Retrospective Exhibition",
 "g": "cece0b6a2e"
@@ -387,6 +443,14 @@
 },
 "危言耸听": {
 "en": "Sensationalism",
+"g": "cece0b6a2e"
+},
+"去吧！卡尔顿": {
+"en": "Go for it, Carlton!",
+"g": "cece0b6a2e"
+},
+"去吧！卡尔顿们": {
+"en": "Go, Carletons!",
 "g": "cece0b6a2e"
 },
 "反暗影特殊压制兵装": {
@@ -443,6 +507,30 @@
 },
 "只为我的答案": {
 "en": "Just for My Answer",
+"g": "cece0b6a2e"
+},
+"可以使用1个可部署在自身周围4格地面的玛丽·安；玛丽·安在场时，攻击额外造成一次35%攻击力的物理伤害": {
+"en": "You may use 1 Mary Ann, which can be deployed on the ground within a 4-square radius around itself; while Mary Ann is on the field, attacks deal an additional instance of Physical damage equal to 35% of the attacker's ATK.",
+"g": "cece0b6a2e"
+},
+"可以使用1个可部署在自身周围4格地面的玛丽·安；玛丽·安在场时，攻击额外造成一次40%<@ba.talpu>（+5%）</>攻击力的物理伤害": {
+"en": "You may use 1 Mary Ann, which can be deployed on the ground within 4 squares around you; while Mary Ann is on the field, attacks deal an additional 40% <@ba.talpu>(+5%)</> of your ATK as Physical damage.",
+"g": "cece0b6a2e"
+},
+"可以使用1个可部署在自身周围4格地面的玛丽·安；玛丽·安在场时，攻击额外造成一次45%攻击力的物理伤害": {
+"en": "You may use 1 Mary Ann, which can be deployed on the ground within a 4-square radius around itself; while Mary Ann is on the field, attacks deal an additional instance of Physical damage equal to 45% of your ATK.",
+"g": "cece0b6a2e"
+},
+"可以使用1个可部署在自身周围4格地面的玛丽·安；玛丽·安在场时，攻击额外造成一次50%<@ba.talpu>（+5%）</>攻击力的物理伤害": {
+"en": "You may use 1 Mary Ann, which can be deployed on the ground within 4 squares around you; while Mary Ann is on the field, attacks deal an additional 50% <@ba.talpu>(+5%)</> of your ATK as Physical damage.",
+"g": "cece0b6a2e"
+},
+"可以使用1个可部署在自身周围4格地面的玛丽·安；玛丽·安在场时，攻击额外造成一次55%攻击力的物理伤害": {
+"en": "You may use 1 Mary Ann, which can be deployed on the ground within a 4-square radius around itself; while Mary Ann is on the field, attacks deal an additional instance of Physical damage equal to 55% of the attacker's ATK.",
+"g": "cece0b6a2e"
+},
+"可以使用1个可部署在自身周围4格地面的玛丽·安；玛丽·安在场时，攻击额外造成一次60%<@ba.talpu>（+5%）</>攻击力的物理伤害": {
+"en": "You may use one Mary Ann, which can be deployed on the ground within 4 squares around you; while Mary Ann is on the field, attacks deal an additional 60% <@ba.talpu>(+5%)</> of your ATK as Physical damage.",
 "g": "cece0b6a2e"
 },
 "可以使用一个持续20秒的结构性原理，拥有独立的再部署时间": {
@@ -649,6 +737,14 @@
 "en": "While active, within 5 seconds after all enemies in the area take <$ba.dt.burning2>Burn Damage</>, \"Footprints\" (up to 25 tiles) appear on passable terrain and last for 4 <@ba.talpu>(+1)</> seconds, dealing 15% <@ba.talpu>(+3%)</> of Talulah's ATK as Arts damage every 0.3 seconds.",
 "g": "cece0b6a2e"
 },
+"在场时，所有友方单位攻击速度+10，敌方单位攻击速度-10；自身部署时向攻击范围内正前方最远地块投掷一个特殊炼金单元，处于特殊炼金单元落点与周围8格内，以及位于连续5格或以上直线道路的友方和敌方单位受到的攻击速度效果翻倍；自身离场时，未构成围绕区域的特殊炼金单元消失": {
+"en": "While present, all friendly units gain +10 ASPD, and all enemy units lose -10 ASPD;When deployed, the unit launches a special alchemical unit toward the farthest tile directly ahead within its attack range; friendly and enemy units located within 8 tiles of the special alchemical unit’s landing point, as well as those on a straight path of 5 or more consecutive tiles, receive double ASPD; when the unit leaves the battlefield, any special alchemical units that do not form a surrounding area disappear.",
+"g": "cece0b6a2e"
+},
+"在场时，所有友方单位攻击速度+8，敌方单位攻击速度-8；自身部署时向攻击范围内正前方最远地块投掷一个特殊炼金单元，处于特殊炼金单元落点与周围8格内，以及位于连续6格或以上直线道路的友方和敌方单位受到的攻击速度效果翻倍；自身离场时，未构成围绕区域的特殊炼金单元消失": {
+"en": "While present, all friendly units gain +8 ASPD, and all enemy units lose -8 ASPD;When deployed, the unit launches a special alchemical unit toward the farthest tile directly ahead within its attack range; friendly and enemy units located at the special alchemical unit’s landing point and within 8 tiles of it, as well as those on a straight path of 6 or more consecutive tiles, receive double ASPD; when the unit leaves the battlefield, any special alchemical units that do not form a surrounding area disappear.",
+"g": "cece0b6a2e"
+},
 "在场时，所有处于<$ba.liftoff>起飞</>状态的友方干员攻击力+13%且阻挡时每秒回复8%的最大生命值": {
 "en": "While active, all allied Operators in <$ba.liftoff>takeoff</> mode gain a +13% ATK bonus and restore 8% of their Max HP per second when blocking.",
 "g": "cece0b6a2e"
@@ -671,6 +767,38 @@
 },
 "在战场停留30秒后，仅一次使场上与待部署区的所有重装和辅助干员攻击力+15%<@ba.talpu>（+2%）</>，生命上限+13%": {
 "en": "After remaining on the battlefield for 30 seconds, grants a one-time bonus to all Defenders and Supporters on the field and in the deployment zone: +15% <@ba.talpu>(plus 2%)</> ATK and +13% Max HP.",
+"g": "cece0b6a2e"
+},
+"在攻击范围内停留超过10秒的敌人，受到初旬攻击的伤害提升10%<@ba.talpu>（+3%）</>": {
+"en": "Enemies that remain within the attack range for more than 10 seconds take 10% <@ba.talpu>(+3%)</> increased damage from the Renature attack.",
+"g": "cece0b6a2e"
+},
+"在攻击范围内停留超过10秒的敌人，受到初旬攻击的伤害提升12%": {
+"en": "Enemies that remain within the attack range for more than 10 seconds take 12% increased damage from the Renature attack.",
+"g": "cece0b6a2e"
+},
+"在攻击范围内停留超过10秒的敌人，受到初旬攻击的伤害提升15%<@ba.talpu>（+3%）</>": {
+"en": "Enemies that remain within the attack range for more than 10 seconds take 15% <@ba.talpu>(+3%)</> increased damage from the Renature attack.",
+"g": "cece0b6a2e"
+},
+"在攻击范围内停留超过10秒的敌人，受到初旬攻击的伤害提升7%": {
+"en": "Enemies that remain within the attack range for more than 10 seconds take 7% more damage from the Renature attack.",
+"g": "cece0b6a2e"
+},
+"在攻击范围内停留超过8秒的敌人，受到初旬攻击的伤害提升15%": {
+"en": "Enemies that remain within the attack range for more than 8 seconds take 15% increased damage from the Renature attack.",
+"g": "cece0b6a2e"
+},
+"在攻击范围内停留超过8秒的敌人，受到初旬攻击的伤害提升18%<@ba.talpu>（+3%）</>": {
+"en": "Enemies that remain within the attack range for more than 8 seconds take 18% <@ba.talpu>(+3%)</> increased damage from the Renature attack.",
+"g": "cece0b6a2e"
+},
+"在攻击范围内停留超过9秒的敌人，受到初旬攻击的伤害提升14%": {
+"en": "Enemies that remain within the attack range for more than 9 seconds take 14% more damage from the Renature attack.",
+"g": "cece0b6a2e"
+},
+"在攻击范围内停留超过9秒的敌人，受到初旬攻击的伤害提升17%<@ba.talpu>（+3%）</>": {
+"en": "Enemies that remain within the attack range for more than 9 seconds take 17% <@ba.talpu>(+3%)</> increased damage from the Renature attack.",
 "g": "cece0b6a2e"
 },
 "场上存在炼金单元时，技力自然恢复速度+0.1/秒": {
@@ -777,6 +905,10 @@
 "en": "Applies <$ba.triggereffect>a trigger-based effect</> to all Operators on the field{max_target} (selects only targets who do not already have this effect):\\n When the skill is ready to be activated, ASPD increases<@ba.vup>{attack_speed}</> by within <@ba.vup>{buff_duration}</>seconds; during this time, the skill is automatically activated.",
 "g": "cece0b6a2e"
 },
+"对攻击范围内的敌方单位和卡尔顿造成攻击力<@ba.vup>{base_atk_scale:0%}</>的法术伤害，卡尔顿被击倒时使下次该技能的伤害提升<@ba.vup>{extra_atk_scale:0%}</>（最多叠加<@ba.vup>{max_stack_cnt}</>次）\\n<@ba.rem>可充能2次，可以攻击<$ba.sleep>沉睡</>的敌人</>": {
+"en": "Deals Arts damage <@ba.vup>{base_atk_scale:0%}</>equal to ATK to enemy units and Carlton within range; when Carlton is knocked down, the damage of the next cast of this ability is increased <@ba.vup>{extra_atk_scale:0%}</>(stacks up to [<@ba.vup>{max_stack_cnt}</>number] times)\\n. <@ba.rem>Can be charged 2 times and can target <$ba.sleep>sleeping</> enemies.</>",
+"g": "cece0b6a2e"
+},
 "对目标所在地块上的所有地面敌人造成攻击力<@ba.vup>{atk_scale:0%}</>的法术伤害，并造成<@ba.vup>{fear:0.0}</>秒<$ba.fear>恐惧</>": {
 "en": "Deals Arts damage equal <@ba.vup>{atk_scale:0%}</>to the caster's ATK to all ground enemies on the targeted plot of land and inflicts<@ba.vup>{fear:0.0}</> <$ba.fear>Fear</> for 1 second.",
 "g": "cece0b6a2e"
@@ -797,6 +929,10 @@
 "en": "Exploring Data Contracts",
 "g": "cece0b6a2e"
 },
+"小仙女的赠礼": {
+"en": "A Gift from the Little Fairy",
+"g": "cece0b6a2e"
+},
 "小马宝莉": {
 "en": "My Little Pony",
 "g": "cece0b6a2e"
@@ -815,6 +951,10 @@
 },
 "工程学十字星": {
 "en": "Engineering Doji",
+"g": "cece0b6a2e"
+},
+"幻梦奇境": {
+"en": "Fantasy Wonderland",
 "g": "cece0b6a2e"
 },
 "底绒舞会": {
@@ -839,6 +979,10 @@
 },
 "彼此的声音": {
 "en": "Each Other's Voices",
+"g": "cece0b6a2e"
+},
+"循心之所向": {
+"en": "Follow Your Heart",
 "g": "cece0b6a2e"
 },
 "微小的帮助": {
@@ -1013,8 +1157,16 @@
 "en": "ATK +26",
 "g": "cece0b6a2e"
 },
+"攻击力+27": {
+"en": "ATK +27",
+"g": "cece0b6a2e"
+},
 "攻击力+30": {
 "en": "ATK +30",
+"g": "cece0b6a2e"
+},
+"攻击力+32": {
+"en": "ATK +32",
 "g": "cece0b6a2e"
 },
 "攻击力+33": {
@@ -1049,6 +1201,10 @@
 "en": "ATK <@ba.vup>+{atk:0%}</>; \"Repeater\" Duration becomes <@ba.rem>infinite</>\\n<@ba.rem>.</>",
 "g": "cece0b6a2e"
 },
+"攻击力<@ba.vup>+{atk:0%}</>，同时攻击两名敌人；技能持续期间，使至多<@ba.vup>{trigger_limit}</>个不同敌人进入初旬攻击范围后被<$ba.root>束缚</><@ba.vup>{bind_duration}</>秒": {
+"en": "Increases ATK and attacks two enemies simultaneously<@ba.vup>{atk:0%}</>; while the skill is active, <@ba.vup>{trigger_limit}</>multiple different enemies who enter the Renature attack range are instantly <$ba.root>bound</><@ba.vup>{bind_duration}</><$ba.root>.</>",
+"g": "cece0b6a2e"
+},
 "攻击力<@ba.vup>+{atk:0%}</>，攻击范围内被阻挡的敌人获得<@ba.vup>{-attack@atk:0%}</><$ba.weaken>虚弱</>效果": {
 "en": "ATK <@ba.vup>+{atk:0%}</>; enemies blocked within the attack range are afflicted with the <@ba.vup>{-attack@atk:0%}</><$ba.weaken>Weakness</> effect",
 "g": "cece0b6a2e"
@@ -1057,12 +1213,24 @@
 "en": "ATK +<@ba.vup>{atk:0%}</>, Attack Range increased, Talent effect doubled<@ba.vup>{talent_scale}</>; each attack makes the target more vulnerable to attacks from allies and applies a <$ba.sluggish>Stun</> effect lasting <@ba.vup>{attack@debuff_duration}</>seconds.",
 "g": "cece0b6a2e"
 },
+"攻击力<@ba.vup>+{atk:0%}</>，攻击速度<@ba.vup>+{attack_speed:0}</>且同时攻击<@ba.vup>{attack@max_target:0}</>个敌人，莫菲丝和卡尔顿的伤害有<@ba.vup>{attack@sleep_prob:0%}</>概率使目标<$ba.sleep>沉睡</><@ba.vup>{attack@sleep}</>秒；卡尔顿召唤上限<@ba.vup>+{talent@skill_token_cnt_add:0}</>；技能期间，敌人的<$ba.sleep>沉睡</>会变为<$ba.nightmare>噩梦</>，莫菲丝优先攻击<$ba.nightmare>噩梦</>中的敌人；敌人从<$ba.nightmare>噩梦</>惊醒时，莫菲丝对其周围造成攻击力<@ba.vup>{attack@wake_atk_scale:0%}</>的法术伤害\\n<@ba.rem>当敌人进入<$ba.nightmare>噩梦</>时，优先于其所在位置额外召唤一只卡尔顿</>": {
+"en": "ATK +<@ba.vup>{atk:0%}</>, ASPD +<@ba.vup>{attack_speed:0}</>, and attacks <@ba.vup>{attack@max_target:0}</>multiple enemies simultaneously; damage dealt by Morpheus and Carlton has<@ba.vup>{attack@sleep_prob:0%}</> a chance to put the target <$ba.sleep>to sleep for </><@ba.vup>{attack@sleep}</><$ba.sleep>seconds</>; Carlton’s summon limit +<@ba.vup>{talent@skill_token_cnt_add:0}</>;While the skill is active, enemies’ <$ba.sleep>sleep status</> is transformed into <$ba.nightmare>a nightmare,</> and Morpheus prioritizes attacking enemies <$ba.nightmare>in the nightmare</>; when an enemy awakens from <$ba.nightmare>the nightmare</>, Morpheus deals Arts damage\\n equal to his ATK<@ba.vup>{attack@wake_atk_scale:0%}</> to the enemy’s surroundings<@ba.rem>; when an enemy enters <$ba.nightmare>the nightmare</>, an additional Carlton is summoned at that location with priority.</>",
+"g": "cece0b6a2e"
+},
+"攻击力<@ba.vup>+{atk:0%}</>，攻击速度<@ba.vup>+{attack_speed}</>，同时攻击<@ba.vup>{attack@max_target}</>个目标，玛丽·安在场时，自身攻击使目标防御力<@ba.vup>{attack@def:0%}</>，持续<@ba.vup>{attack@buff_duration}</>秒": {
+"en": "ATK <@ba.vup>+{atk:0%}</>, ASPD <@ba.vup>+{attack_speed}</>, attacks<@ba.vup>{attack@max_target}</> multiple targets simultaneously; when Mary Ann is on the field, your attacks reduce the target's DEF<@ba.vup>{attack@def:0%}</> by [value] for [duration] <@ba.vup>{attack@buff_duration}</>seconds.",
+"g": "cece0b6a2e"
+},
 "攻击力<@ba.vup>+{atk:0%}</>，攻击间隔<@ba.vdown>大幅增大</>，攻击变为对十字范围内所有敌人造成攻击力<@ba.vup>{attack@atk_scale:0%}</>的法术伤害，可攻击结构性原理阻挡的目标\\n结构性原理向前方冲锋，碰到敌人或高台时对范围内所有敌人造成机械师攻击力<@ba.vup>{atk_scale:0%}</>的物理伤害并停下，周围的敌人获得逐渐衰减的50%的<$ba.weaken>虚弱</>效果": {
 "en": "ATK +<@ba.vup>{atk:0%}</>; Attack Interval significantly increased; attacks now deal Arts damage equal to ATK<@ba.vup>{attack@atk_scale:0%}</> to all enemies within a cross-shaped area. Can charge forward through targets\\n that block based on structural principles; upon hitting an enemy or a raised platform, deals Physical damage equal to the Mechanist’s <@ba.vup>{atk_scale:0%}</>ATK to all enemies within range and comes to a stop;enemies nearby are afflicted with a 50% <$ba.weaken>Weakness</> effect that gradually fades.",
 "g": "cece0b6a2e"
 },
 "攻击力<@ba.vup>+{atk:0%}</>，生命上限<@ba.vup>+{max_hp:0%}</>，将受到的物理与法术伤害的<@ba.vup>{damage_resistance:0%}</>转化为一半的<$ba.dt.rampage>狂躁损伤</>，同时攻击阻挡的所有敌人，每次攻击额外造成相当于攻击力<@ba.vup>{attack@ep_damage_ratio:0%}</>的<$ba.dt.rampage2>狂躁损伤</>": {
 "en": "ATK +<@ba.vup>{atk:0%}</>, Max HP +<@ba.vup>{max_hp:0%}</>; <@ba.vup>{damage_resistance:0%}</>converts half of all Physical and Arts damage taken into <$ba.dt.rampage>Rage damage</>, while striking all enemies blocked by the attack; each attack deals additional <$ba.dt.rampage2>Rage damage</> equal to <@ba.vup>{attack@ep_damage_ratio:0%}</>ATK.",
+"g": "cece0b6a2e"
+},
+"攻击力<@ba.vup>+{atk:0%}</>，立刻回收玛丽·安并刷新其再部署时间": {
+"en": "ATK <@ba.vup>+{atk:0%}</>; immediately recall Mary Ann and reset her Redeployment Time",
 "g": "cece0b6a2e"
 },
 "攻击力<@ba.vup>+{atk:0%}</>，自身和结构性原理立刻获得最大生命<@ba.vup>{hp_ratio:0%}</>的<$ba.barrier>屏障</>，<$ba.barrier>屏障</>被摧毁时对周围敌人造成攻击力<@ba.vup>{atk_scale:0%}</>的法术伤害和<@ba.vup>{not_combat}</>秒的<$ba.tremble>战栗</>，并消耗1发弹药再次获得<$ba.barrier>屏障</>\\n<@ba.rem>攻击装有{trigger_time}发弹药，打完后结束（可随时停止技能）</>": {
@@ -1169,6 +1337,30 @@
 "en": "All enemies within the attack range have their movement speed reduced <@ba.kw>by 20%.</>",
 "g": "cece0b6a2e"
 },
+"攻击范围内敌人被击倒时召唤一只卡尔顿，最多召唤2只；若无法再次召唤则使一只卡尔顿额外堆叠一只；卡尔顿被击倒后有40%概率重生（被莫菲丝击倒则必定重生）": {
+"en": "When an enemy within the attack range is knocked down, a Carlton is summoned; up to 2 Carltons can be summoned. If no further summons are possible, an additional stack is applied to one Carlton. After a Carlton is knocked down, it has a 40% chance to respawn (it will always respawn if knocked down by Morpheus).",
+"g": "cece0b6a2e"
+},
+"攻击范围内敌人被击倒时召唤一只卡尔顿，最多召唤2只；若无法再次召唤则使一只卡尔顿额外堆叠一只；卡尔顿被击倒后有48%<@ba.talpu>（+8%）</>概率重生（被莫菲丝击倒则必定重生）": {
+"en": "When an enemy within the attack range is knocked down, a Carlton is summoned; up to 2 Carltons can be summoned. If no further summons are possible, an additional stack is applied to one Carlton. After a Carlton is knocked down, it has a 48% <@ba.talpu>(+8%)</> chance to respawn (it will always respawn if knocked down by Morpheus).",
+"g": "cece0b6a2e"
+},
+"攻击范围内敌人被击倒时召唤一只卡尔顿，最多召唤3只；若无法再次召唤则使一只卡尔顿额外堆叠一只；卡尔顿被击倒后有50%概率重生（被莫菲丝击倒则必定重生）": {
+"en": "When an enemy within the attack range is knocked down, a Carlton is summoned; up to 3 Carltons can be summoned. If no further summons are possible, an additional stack is applied to one Carlton. After a Carlton is knocked down, it has a 50% chance to respawn (it will always respawn if knocked down by Morpheus).",
+"g": "cece0b6a2e"
+},
+"攻击范围内敌人被击倒时召唤一只卡尔顿，最多召唤3只；若无法再次召唤则使一只卡尔顿额外堆叠一只；卡尔顿被击倒后有58%<@ba.talpu>（+8%）</>概率重生（被莫菲丝击倒则必定重生）": {
+"en": "When an enemy within the attack range is knocked down, a Carlton is summoned; up to 3 Carltons can be summoned. If no further summons are possible, an additional stack is applied to one Carlton. After a Carlton is knocked down, it has a 58% <@ba.talpu>(+8%)</> chance to respawn (it will always respawn if knocked down by Morpheus).",
+"g": "cece0b6a2e"
+},
+"攻击范围内敌人被击倒时召唤一只卡尔顿，最多召唤4只；若无法再次召唤则使一只卡尔顿额外堆叠一只；卡尔顿被击倒后有60%概率重生（被莫菲丝击倒则必定重生）": {
+"en": "When an enemy within the attack range is knocked down, a Carlton is summoned; up to 4 Carltons can be summoned. If no further summons are possible, an additional stack is applied to one Carlton. After a Carlton is knocked down, it has a 60% chance to respawn (it will always respawn if knocked down by Morpheus).",
+"g": "cece0b6a2e"
+},
+"攻击范围内敌人被击倒时召唤一只卡尔顿，最多召唤4只；若无法再次召唤则使一只卡尔顿额外堆叠一只；卡尔顿被击倒后有68%<@ba.talpu>（+8%）</>概率重生（被莫菲丝击倒则必定重生）": {
+"en": "When an enemy within the attack range is knocked down, a Carlton is summoned; up to 4 Carltons can be summoned. If no further summons are possible, an additional stack is applied to one Carlton. After a Carlton is knocked down, it has a 68% <@ba.talpu>(+8%)</> chance to respawn (it will always respawn if knocked down by Morpheus).",
+"g": "cece0b6a2e"
+},
 "攻击范围内有干员处于技能持续期间时，自身攻击力<@ba.kw>+{atk:0%}</>": {
 "en": "If there is an Operator within the attack range while this skill is active, the user's ATK <@ba.kw>increases by{atk:0%}</>",
 "g": "cece0b6a2e"
@@ -1229,12 +1421,28 @@
 "en": "Enemies blocked within the attack range gain a 8% <$ba.fragile>Fragile</> effect.",
 "g": "cece0b6a2e"
 },
+"攻击范围扩大，攻击力<@ba.vup>+{atk:0%}</>，同时攻击<@ba.vup>{attack@max_target:0}</>个目标造成攻击力<@ba.vup>{attack@atk_scale:0%}</>的法术伤害，并对目标周围其他敌人和卡尔顿造成攻击力<@ba.vup>{attack@splash_atk_scale:0%}</>的法术伤害；立即召唤<@ba.vup>{spawn_cnt_start:0}</>只卡尔顿且卡尔顿召唤上限<@ba.vup>+{talent@skill_token_cnt_add:0}</>，被击倒时有<@ba.vup>{talent@skill_spawn_prob:0%}</>概率在其他位置额外生成1只卡尔顿\\n<@ba.rem>技能期间，莫菲丝受到物理和法术伤害的{damage_morphs_resistance:0%}直接转移给生命值最低的卡尔顿承担，可以攻击<$ba.sleep>沉睡</>的敌人</>\\n<@ba.rem>干员部署在卡尔顿所在位置时会将其击倒</>": {
+"en": "Increases attack range and ATK<@ba.vup>{atk:0%}</>; deals <@ba.vup>{attack@atk_scale:0%}</>ATK worth of Arts damage to <@ba.vup>{attack@max_target:0}</>multiple targets simultaneously, and deals ATK worth <@ba.vup>{attack@splash_atk_scale:0%}</>of Arts damage to other enemies around the targets as well as to Carlton; immediately summons<@ba.vup>{spawn_cnt_start:0}</> one Carlton and increases the Carlton summon limit<@ba.vup>{talent@skill_token_cnt_add:0}</>;When knocked down, there is a <@ba.vup>{talent@skill_spawn_prob:0%}</>chance to spawn an additional Carlton\\n at another location<@ba.rem>. During the</> skill<@ba.rem>’s duration, Physical and Arts damage taken by Morpheus is transferred {damage_morphs_resistance:0%}directly to the Carlton with the lowest HP. Can attack <$ba.sleep>sleeping</></> \\n<@ba.rem>Operators</><@ba.rem>.</> <@ba.rem>When an Operator is deployed at a Carlton’s location, that Carlton will be knocked down.</>",
+"g": "cece0b6a2e"
+},
+"攻击越远的敌人造成的伤害越高（最高提升<@ba.kw>{damage_scale:0%}</>）": {
+"en": "The farther away the enemy is, the more damage you deal (maximum increase<@ba.kw>{damage_scale:0%}</>)",
+"g": "cece0b6a2e"
+},
 "攻击速度<@ba.vup>+{attack_speed}</>，攻击对{attack@max_target}个敌人造成攻击力<@ba.vup>{attack@atk_scale:0%}</>的物理伤害并使目标<$ba.stun>晕眩</><@ba.vup>{attack@stun:0.0}</>秒，立刻对范围内另一名干员施加<$ba.triggereffect>触发型效果</>（已存在时改为将其触发）：\\n开启技能时自身和冻河攻击力<@ba.vup>+{bonus_init_atk:0%}</>（在<@ba.vup>{bonus_duration}</>秒内衰减），并将该<$ba.triggereffect>触发型效果</>转移给冻河攻击范围内技力比例最高的另一名干员；冻河技能期间拥有该效果的干员每秒获得<@ba.vup>1</>点技力": {
 "en": "ASPD +<@ba.vup>{attack_speed}</>; deals Physical damage equal to ATK<@ba.vup>{attack@atk_scale:0%}</> to multiple{attack@max_target} enemies and <$ba.stun>Stuns</> the target for <$ba.stun>X seconds</><@ba.vup>{attack@stun:0.0}</>; immediately applies <$ba.triggereffect>a triggered effect</> to another Operator within range (or triggers the effect if it already exists):\\nWhen the skill is activated, both the operator and Toska gain + ATK <@ba.vup>{bonus_init_atk:0%}</>(which decays over<@ba.vup>{bonus_duration}</> seconds), and this <$ba.triggereffect>trigger-based effect</> is transferred to another operator within Toska’s attack range who has the highest SP ratio; operators possessing this effect while Toska’s skill is active gain 1 SP per second.",
 "g": "cece0b6a2e"
 },
 "攻击速度<@ba.vup>+{attack_speed}</>，每个敌人首次踏上“国度”时会<$ba.sluggish>停顿</><@ba.vup>{sluggish}</>秒": {
 "en": "ASPD +<@ba.vup>{attack_speed}</>; each enemy <$ba.sluggish>pauses</> for X <@ba.vup>{sluggish}</>seconds when it first steps onto \"Territoriya\"",
+"g": "cece0b6a2e"
+},
+"攻击造成<@ba.kw>法术伤害</>，可以通过击倒敌人生成<@ba.kw>召唤物</>，可攻击到自身<@ba.kw>召唤物</>阻挡的敌人且攻击力提升至<@ba.kw>115%</>": {
+"en": "This attack deals <@ba.kw>Arts damage</>, can summon a minion by knocking down an enemy, can hit enemies blocked by <@ba.kw>the</> player's own <@ba.kw>minions,</> and increases ATK <@ba.kw>to 115%.</>",
+"g": "cece0b6a2e"
+},
+"攻击造成<@ba.kw>法术伤害</>，攻击敌人时为攻击范围内一名友方干员治疗相当于<@ba.kw>{scale:0%}</>伤害的生命值": {
+"en": "The attack deals <@ba.kw>Arts damage</> and, when striking an enemy, heals one allied Operator within range for an amount of HP equal<@ba.kw>{scale:0%}</> to the damage dealt.",
 "g": "cece0b6a2e"
 },
 "攻击造成法术伤害；造成法术伤害时附带11%的<$ba.dt.burning2>灼燃损伤</>；停止攻击3秒后法术和元素伤害逐渐提升（最高提升15%，每次攻击时衰减）": {
@@ -1285,6 +1493,10 @@
 "en": "New Terrain",
 "g": "cece0b6a2e"
 },
+"新编大百科全书": {
+"en": "The Newly Compiled Encyclopedia",
+"g": "cece0b6a2e"
+},
 "施加<$ba.triggereffect>触发型效果</>后的下次普通攻击造成范围伤害，并使目标获得20%的<$ba.weaken>虚弱</>效果，持续6秒，期间每秒受到攻击力80%的法术伤害": {
 "en": "The next basic attack after applying <$ba.triggereffect>a trigger-based effect</> deals area-of-effect damage and applies a 20% <$ba.weaken>Weakness</> debuff to the target for 6 seconds; during this time, the target takes 80% of their ATK as Arts damage every second.",
 "g": "cece0b6a2e"
@@ -1313,6 +1525,14 @@
 "en": "Indiscriminate Conversion",
 "g": "cece0b6a2e"
 },
+"无微不至": {
+"en": "Attentive to Every Detail",
+"g": "cece0b6a2e"
+},
+"无接触救助": {
+"en": "Contactless Assistance",
+"g": "cece0b6a2e"
+},
 "日冕重烈": {
 "en": "Coronal Mass Ejection",
 "g": "cece0b6a2e"
@@ -1339,6 +1559,10 @@
 },
 "时代/LX": {
 "en": "Times/LX",
+"g": "cece0b6a2e"
+},
+"时代/LXI": {
+"en": "Times/LXI",
 "g": "cece0b6a2e"
 },
 "时装回顾展·IV": {
@@ -1421,6 +1645,10 @@
 "en": "Express Delivery",
 "g": "cece0b6a2e"
 },
+"标志重捕法": {
+"en": "Tracer Re-capture Method",
+"g": "cece0b6a2e"
+},
 "标记射击": {
 "en": "Target Shooting",
 "g": "cece0b6a2e"
@@ -1435,6 +1663,10 @@
 },
 "此身为界": {
 "en": "This Body Is the Realm",
+"g": "cece0b6a2e"
+},
+"每次投掷炼金单元的瞬间，攻击力提升至<@ba.kw>115%</>": {
+"en": "Every time an Alchemy Unit is thrown, its ATK increases <@ba.kw>to 115%.</>",
 "g": "cece0b6a2e"
 },
 "毛茸茸的抚慰": {
@@ -1669,6 +1901,18 @@
 "en": "Deterministic Chaos Search Credentials",
 "g": "cece0b6a2e"
 },
+"碰碰撞圆舞曲": {
+"en": "The Clashing Waltz",
+"g": "cece0b6a2e"
+},
+"社会化训练·α": {
+"en": "Socialization Training · α",
+"g": "cece0b6a2e"
+},
+"社会化训练·β": {
+"en": "Socialization Training · β",
+"g": "cece0b6a2e"
+},
 "社群的意义": {
 "en": "The Significance of Community",
 "g": "cece0b6a2e"
@@ -1715,6 +1959,22 @@
 },
 "第二天赋效果增强": {
 "en": "Enhanced Second Talent Effect",
+"g": "cece0b6a2e"
+},
+"精英或领袖敌人在拉特兰干员的攻击范围内停留超过4<@ba.talpu>（-2）</>秒后被通缉，受到来自拉特兰干员的伤害提升25%<@ba.talpu>（+3%）</>，来自蕾缪安的伤害改为提升35%<@ba.talpu>（+3%）</>；蕾缪安可以攻击到所有被通缉的目标": {
+"en": "Elite or Leader enemies become wanted after remaining within an Operator’s attack range for more than 4 <@ba.talpu>(-2)</> seconds; damage taken from Latran Operators is increased by 25% <@ba.talpu>(+3%)</>, and damage taken from Lemuen is increased by 35% <@ba.talpu>(+3%)</>; Lemuen can attack all wanted targets.",
+"g": "cece0b6a2e"
+},
+"精英或领袖敌人在拉特兰干员的攻击范围内停留超过5<@ba.talpu>（-2）</>秒后被通缉，受到来自拉特兰干员的伤害提升22%<@ba.talpu>（+3%）</>，来自蕾缪安的伤害改为提升28%<@ba.talpu>（+3%）</>；蕾缪安可以攻击到所有被通缉的目标": {
+"en": "Elite or Leader enemies become wanted after remaining within an Operator’s attack range for more than 5 <@ba.talpu>(-2)</> seconds; damage taken from Latran Operators increases by 22% <@ba.talpu>(+3%)</>, and damage taken from Lemuen increases by 28% <@ba.talpu>(+3%)</>; Lemuen can attack all wanted targets.",
+"g": "cece0b6a2e"
+},
+"精英或领袖敌人在拉特兰干员的攻击范围内停留超过6秒后被通缉，受到来自拉特兰干员的伤害提升22%，来自蕾缪安的伤害改为提升32%；蕾缪安可以攻击到所有被通缉的目标": {
+"en": "Elite or Leader enemies that remain within an Operator’s attack range for more than 6 seconds are placed on the wanted list, taking 22% increased damage from Operators; damage from Lemuen is increased by 32% instead; Lemuen can attack all wanted targets.",
+"g": "cece0b6a2e"
+},
+"精英或领袖敌人在拉特兰干员的攻击范围内停留超过7秒后被通缉，受到来自拉特兰干员的伤害提升19%，来自蕾缪安的伤害改为提升25%；蕾缪安可以攻击到所有被通缉的目标": {
+"en": "Elite or Leader enemies that remain within an Operator’s attack range for more than 7 seconds are placed on the wanted list, and the damage they take from Operators increases by 19%; damage from Lemuen is increased by 25% instead. Lemuen can attack all targets on the wanted list.",
 "g": "cece0b6a2e"
 },
 "约定的证明": {
@@ -1801,6 +2061,10 @@
 "en": "Under the Green Shade",
 "g": "cece0b6a2e"
 },
+"罗兰的信物": {
+"en": "Roland's Token",
+"g": "cece0b6a2e"
+},
 "罗德厨房/V": {
 "en": "Rode Kitchen/V",
 "g": "cece0b6a2e"
@@ -1813,6 +2077,14 @@
 "en": "Rhode Island Basic Supplies Resupply II",
 "g": "cece0b6a2e"
 },
+"美梦无尽时": {
+"en": "When Dreams Never End",
+"g": "cece0b6a2e"
+},
+"群星高高挂": {
+"en": "The stars hang high in the sky",
+"g": "cece0b6a2e"
+},
 "群策群力": {
 "en": "Pooling Our Wisdom and Efforts",
 "g": "cece0b6a2e"
@@ -1823,6 +2095,10 @@
 },
 "聚类分析": {
 "en": "Cluster Analysis",
+"g": "cece0b6a2e"
+},
+"胜算": {
+"en": "Chances of Success",
 "g": "cece0b6a2e"
 },
 "自身与援军造成伤害时附带相当于<@ba.kw>12%</>伤害的<$ba.dt.erosion2>侵蚀损伤</>": {
@@ -1921,8 +2197,16 @@
 "en": "Selecting Cauliflower",
 "g": "cece0b6a2e"
 },
+"茶会邀约": {
+"en": "Invitation to a Tea Party",
+"g": "cece0b6a2e"
+},
 "莎草的私人信件": {
 "en": "Sedge's Private Letters",
+"g": "cece0b6a2e"
+},
+"莫菲丝的信物": {
+"en": "Morpheus's Token",
 "g": "cece0b6a2e"
 },
 "获得<@ba.vup>{damage_resistance:0%}</>的<$ba.protect>庇护</>（持续<@ba.vup>{shelter_hold_duration:0.0}</>秒后逐渐降低），对攻击来源造成塔露拉攻击力<@ba.vup>{retaliate_atk_scale:0%}</>的范围法术伤害，并治疗塔露拉相当于伤害量<@ba.vup>{heal_ratio:0%}</>的生命值；之后<@ba.vup>{stack_duration:0.0}</>秒内攻击所有阻挡的敌人，攻击力<@ba.vup>+{atk:0%}</>和防御力<@ba.vup>+{def:0%}</>（可叠加<@ba.vup>5</>层）\\n<@ba.rem>受到攻击后触发，可充能{max_stack_cnt:0}次</>": {
@@ -1943,6 +2227,10 @@
 },
 "虎狼丸的报恩": {
 "en": "Koromaru's Act of Gratitude",
+"g": "cece0b6a2e"
+},
+"行无涯之路": {
+"en": "Walking the Endless Path",
 "g": "cece0b6a2e"
 },
 "行铃的信物": {
@@ -2061,12 +2349,20 @@
 "en": "When you enter the Human Resources Office, your contact speed for networking <@cc.vup>increases by 20%</>, <@cc.vup>and</> your morale decreases <@cc.vup>by 0.25</> per hour<@cc.vup>.</>",
 "g": "cece0b6a2e"
 },
+"进驻人力办公室时，人脉资源的联络速度<@cc.vup>+30%</>，心情每小时消耗<@cc.vdown>+1</>": {
+"en": "When you enter the Human Resources Office, your contact speed for networking <@cc.vup>increases by 30%, and</> your Morale decreases <@cc.vdown>by 1</> every hour.",
+"g": "cece0b6a2e"
+},
 "进驻人力办公室时，人脉资源的联络速度<@cc.vup>+30%</>，心情每小时消耗<@cc.vup>-0.25</>": {
 "en": "When you enter the Human Resources Office, your networking speed <@cc.vup>increases by 30%, and</> your Morale decreases <@cc.vup>by 0.25</> per hour.",
 "g": "cece0b6a2e"
 },
 "进驻人力办公室时，人脉资源的联络速度<@cc.vup>+45%</>": {
 "en": "When you enter the Human Resources Office, your contact speed for networking contacts <@cc.vup>increases by 45%.</>",
+"g": "cece0b6a2e"
+},
+"进驻人力办公室时，人脉资源的联络速度<@cc.vup>+45%</>，心情每小时消耗<@cc.vdown>+1</>": {
+"en": "When you enter the Human Resources Office, your contact speed for networking <@cc.vup>increases by 45%, and</> your Morale decreases <@cc.vdown>by 1</> every hour.",
 "g": "cece0b6a2e"
 },
 "进驻会客室时，处于线索交流时线索搜集速度提升<@cc.vup>30%</>": {
@@ -2173,12 +2469,20 @@
 "en": "When moving into a dormitory, the morale of all Operators in that dormitory recovers <@cc.vup>by +0.1</> per hour. Additionally, each recruitment slot (excluding the initial recruitment slot) provides an <@cc.vup>extra +0.05 recovery</> effect (the final stacked value is the highest among effects of the same type).",
 "g": "cece0b6a2e"
 },
+"进驻宿舍时，该宿舍内所有干员的心情每小时恢复<@cc.vup>+0.15</>（同种效果取最高）": {
+"en": "When moving into a dormitory, the morale of all Operators in that dormitory recovers <@cc.vup>by +0.15</> per hour (the highest value among similar effects applies).",
+"g": "cece0b6a2e"
+},
 "进驻宿舍时，该宿舍内所有干员的心情每小时恢复<@cc.vup>+0.1</>（同种效果取最高）": {
 "en": "When moving into a dormitory, the morale of all Operators in that dormitory recovers <@cc.vup>by +0.1</> per hour (the highest value among similar effects applies).",
 "g": "cece0b6a2e"
 },
 "进驻宿舍时，该宿舍内所有干员的心情每小时恢复<@cc.vup>+0.1</>；同时该宿舍每有<@cc.kw>1</>名心情未满的干员，则恢复效果额外<@cc.vup>+0.01</>（同种效果取最高）": {
 "en": "When moving into a dormitory, the morale of all Operators in that dormitory recovers <@cc.vup>by +0.1</> per hour; additionally, for every Operator in that dormitory whose morale is not at full capacity, the recovery effect increases by <@cc.vup>an extra +0.01</> (the highest value among similar effects applies).",
+"g": "cece0b6a2e"
+},
+"进驻宿舍时，该宿舍内所有干员的心情每小时恢复<@cc.vup>+0.2</>（同种效果取最高）": {
+"en": "When moving into a dormitory, the morale of all Operators in that dormitory recovers <@cc.vup>by +0.2</> per hour (the highest value among similar effects applies).",
 "g": "cece0b6a2e"
 },
 "进驻控制中枢时，所有制造站生产力<@cc.vup>+2%</>（同种效果取最高）": {
@@ -2209,6 +2513,14 @@
 "en": "When arriving at a Trading Post, <@cc.kw>slightly increases</> the probability of receiving <@cc.kw>high-quality precious metal orders</> at that Trading Post (the duration of the job affects this probability); Morale decreases <@cc.vup>by -0.25</> per hour.",
 "g": "cece0b6a2e"
 },
+"进驻贸易站时，订单获取效率<@cc.vup>+20%</>": {
+"en": "When you set up shop at a Trading Post, your order efficiency increases by <@cc.vup>20%.</>",
+"g": "cece0b6a2e"
+},
+"进驻贸易站时，订单获取效率<@cc.vup>+25%</>，同时每有1层<$cc.bd_a1_a2><@cc.rem>梦境</></>，则订单获取效率额外<@cc.vup>+3%</>": {
+"en": "When you set up shop at a Trading Post, your order efficiency increases by <@cc.vup>25%.</> Additionally, for each level of <$cc.bd_a1_a2><@cc.rem>the Dream Realm</></>, your order efficiency increases by <@cc.vup>an extra 3%.</>",
+"g": "cece0b6a2e"
+},
 "进驻贸易站时，贸易站内除自身以外每名处于工作状态的干员<@cc.vup>+15%</>订单获取效率": {
 "en": "When entering a Trading Post, each active Operator in the Post <@cc.vup>(</>excluding yourself) grants <@cc.vup>a +15% bonus</> to order efficiency.",
 "g": "cece0b6a2e"
@@ -2227,6 +2539,10 @@
 },
 "迟到前六分钟": {
 "en": "Six minutes before being late",
+"g": "cece0b6a2e"
+},
+"迷途的引路人": {
+"en": "A Guide for the Lost",
 "g": "cece0b6a2e"
 },
 "追迹日落以西家具收藏包": {
@@ -2405,6 +2721,10 @@
 "en": "Random Thoughts",
 "g": "cece0b6a2e"
 },
+"闹钟静悄悄": {
+"en": "The Alarm Clock Is Silent",
+"g": "cece0b6a2e"
+},
 "阂断骤雪": {
 "en": "A Sudden Snowfall",
 "g": "cece0b6a2e"
@@ -2447,6 +2767,10 @@
 },
 "静思真谛": {
 "en": "Reflecting on the Truth",
+"g": "cece0b6a2e"
+},
+"面面俱到": {
+"en": "Covering all bases",
 "g": "cece0b6a2e"
 },
 "音律联觉/IX": {
