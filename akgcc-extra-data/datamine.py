@@ -43,6 +43,7 @@ R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, and optionally R2_BUCKET
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -408,6 +409,9 @@ def main():
     parser.add_argument("--from", dest="old", metavar="SHA", help="previous mirror commit (default: state.json)")
     parser.add_argument("--to", dest="new", metavar="SHA", help="new mirror commit (default: mirror HEAD)")
     args = parser.parse_args()
+    for sha in (args.old, args.new):
+        if sha is not None and not re.fullmatch(r"[0-9a-f]{40}", sha):
+            sys.exit(f"Not a full commit SHA: {sha!r}")
 
     if args.local:
         store = LocalStore(args.local)

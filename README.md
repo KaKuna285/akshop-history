@@ -706,6 +706,15 @@ secrets (Settings → Secrets and variables → Actions): `R2_ACCOUNT_ID`
 (your Cloudflare account id), `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`
 (from the token). Until they exist, the job is skipped with a notice.
 
+**Pages**: `/datamine/` lists the recorded updates; `/datamine/raw/`
+browses one update's diffs table by table (filter by id or text, added /
+removed / changed, link to a view with `?update=<id>&table=<name>`).
+
+**Test run**: Actions → "Update banner history" → Run workflow, with
+`datamine_from` (and optionally `datamine_to`) set to full commit SHAs of
+the mirror, records that range as an update. Such a run skips the normal
+data update.
+
 To try it locally without R2: `python datamine.py --local /tmp/dm`
 (writes the same files under `/tmp/dm`), or diff two specific mirror
 commits with `--from <sha> --to <sha>`.

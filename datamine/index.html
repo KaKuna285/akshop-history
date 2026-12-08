@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Datamine (EN)</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link type="text/css" href="/css/reset.css" rel="stylesheet" />
+    <link type="text/css" href="/css/style.css" rel="stylesheet" />
+    <link type="text/css" rel="stylesheet" href="/css/all.min.css" />
+    <link type="text/css" href="/css/datamine.css" rel="stylesheet" />
+    <script type="text/javascript" src="/js/datamine-common.js" defer></script>
+    <script type="text/javascript" src="/js/datamine-index.js" defer></script>
+  </head>
+  <body ontouchstart>
+    <div id="topNav">
+      <div class="nav-left">
+        <a id="pageTitle" href="/datamine/">Datamine (EN)</a>
+      </div>
+      <div class="nav-right">
+        <a class="rightButton button iconButton" href="/" id="homeButton" aria-label="Home"></a>
+      </div>
+    </div>
+    <div id="dmContent">
+      <p class="dmMuted">
+        What changed in each EN game-data update, found by comparing the game's data tables before
+        and after. Readable notes per update are coming; for now each update links to its raw diffs.
+      </p>
+      <div id="dmStatus" class="dmMuted">Loading&hellip;</div>
+      <table class="dmUpdateList" id="dmUpdateList" hidden>
+        <thead>
+          <tr><th>Released</th><th>Data version</th><th>Changed tables</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </body>
+</html>

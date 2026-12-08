@@ -6,6 +6,18 @@ on:
   # workflow_dispatch below. See cloudflare/dispatch-cron/index.js and the
   # README's "Hands-off forever" section for the Worker setup.
   workflow_dispatch:
+    inputs:
+      # Testing the datamine job: fill these to diff two specific commits
+      # of the ArknightsGamedata mirror (full 40-character SHAs). A run with
+      # them set only runs the datamine job, not the daily data update.
+      datamine_from:
+        description: "Datamine test: older mirror commit (full SHA)"
+        required: false
+        default: ""
+      datamine_to:
+        description: "Datamine test: newer mirror commit (full SHA, blank = latest)"
+        required: false
+        default: ""
 # One run at a time: a manual run started while the daily one is still
 # going waits for it instead of racing it to commit the same files.
 concurrency:
@@ -19,6 +31,8 @@ permissions:
 jobs:
   run:
     name: Update banner history
+    # Skipped for a datamine test run (see the inputs above).
+    if: inputs.datamine_from == ''
     runs-on: ubuntu-latest
     # A normal run takes a few minutes; a hung wiki request shouldn't be
     # able to hold the concurrency slot for GitHub's default 6 hours.
@@ -171,7 +185,12 @@ jobs:
         run: pip install -r requirements-datamine.txt
       - name: Diff the newest EN game data against the last update seen
         if: env.R2_ACCOUNT_ID != ''
-        run: python datamine.py
+        env:
+          DATAMINE_FROM: ${{ inputs.datamine_from }}
+          DATAMINE_TO: ${{ inputs.datamine_to }}
+        # The inputs go through env vars, never straight into the script
+        # text, and datamine.py only accepts full hex SHAs for them.
+        run: python datamine.py ${DATAMINE_FROM:+--from "$DATAMINE_FROM"} ${DATAMINE_TO:+--to "$DATAMINE_TO"}
       - name: Note when R2 isn't set up
         if: env.R2_ACCOUNT_ID == ''
         working-directory: .
