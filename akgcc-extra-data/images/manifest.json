@@ -603,6 +603,10 @@
 "file": "EN_Contingency_Contract_Lead_Seal_banner.webp",
 "sha1": "49da45019f20c822c99a3370a93d4fd398a6a3b4"
 },
+"EN Contingency Contract Obliteration banner.png": {
+"file": "EN_Contingency_Contract_Obliteration_banner.webp",
+"sha1": "f8bb9e4d067a8713287a5e4fca5210345cd13f83"
+},
 "EN Contingency Contract Pine Soot banner.png": {
 "file": "EN_Contingency_Contract_Pine_Soot_banner.webp",
 "sha1": "30b42692db8147ec1457e8a02c56acbae3362845"
@@ -1779,6 +1783,10 @@
 "file": "Morgan_icon.webp",
 "sha1": "d477c4101b36dba6f4563b092399108982ac8ab1"
 },
+"Morpheus icon.png": {
+"file": "Morpheus_icon.webp",
+"sha1": "3d635917a6c3a6f7e2d90fb389a3996aa4d4f29a"
+},
 "Mostima icon.png": {
 "file": "Mostima_icon.webp",
 "sha1": "c8fc26978df0d4f962e106c3a08cb372ab23af87"
@@ -2062,6 +2070,10 @@
 "Rockrock icon.png": {
 "file": "Rockrock_icon.webp",
 "sha1": "94c67031c24535f520199c9260477301352fa52f"
+},
+"Roland icon.png": {
+"file": "Roland_icon.webp",
+"sha1": "c1d5d8338784f568218a8fb093d5feb3f83970b8"
 },
 "Rope icon.png": {
 "file": "Rope_icon.webp",
