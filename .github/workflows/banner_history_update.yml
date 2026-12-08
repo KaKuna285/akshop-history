@@ -135,3 +135,44 @@ jobs:
             echo "::error::An update step failed (shop=${{ steps.shop.outcome }}, operators=${{ steps.operators.outcome }}, events=${{ steps.events.outcome }}, gamedata=${{ steps.gamedata.outcome }}) -- see its log above."
             exit 1
           fi
+  datamine:
+    # What changed in each new EN game-data update, for the site's
+    # /datamine/ pages (see akgcc-extra-data/datamine.py). Independent of
+    # the job above: it commits nothing to this repo -- its results go to
+    # the R2 bucket, served at /datamine-data/* by worker/index.js -- and a
+    # failure here doesn't touch the daily data or its problem issue.
+    name: Record EN game-data changes (datamine)
+    runs-on: ubuntu-latest
+    # A run with no new update takes seconds; one with an update well under
+    # a minute (only the changed tables are downloaded).
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      # An R2 API token with Object Read & Write on the bucket (see the
+      # README's datamine section). Without these secrets the job is skipped.
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+    defaults:
+      run:
+        working-directory: akgcc-extra-data
+    steps:
+      - name: Checkout repo
+        if: env.R2_ACCOUNT_ID != ''
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Set up Python
+        if: env.R2_ACCOUNT_ID != ''
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        if: env.R2_ACCOUNT_ID != ''
+        run: pip install -r requirements-datamine.txt
+      - name: Diff the newest EN game data against the last update seen
+        if: env.R2_ACCOUNT_ID != ''
+        run: python datamine.py
+      - name: Note when R2 isn't set up
+        if: env.R2_ACCOUNT_ID == ''
+        working-directory: .
+        run: echo "::notice::Datamine skipped -- add the R2_ACCOUNT_ID, R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY secrets to enable it."

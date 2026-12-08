@@ -1,7 +1,7 @@
 // The site Worker's own code. Everything except /mirror/* is served
 // straight from the static assets without running this (see
 // wrangler.jsonc's assets.run_worker_first), so this only handles the
-// mirror below.
+// mirror below and /datamine-data/* (see handleDatamine()).
 //
 // /mirror/<source>/<path> -- a permanent copy of game assets kept in the R2
 // bucket "akshop-mirror" (binding MIRROR), from one of SOURCES below:
@@ -248,10 +248,54 @@ async function recheck(env, request, source, path, key, stored) {
   }
 }
 
+// /datamine-data/<path> -- the datamine results (akgcc-extra-data/datamine.py
+// writes them to this same R2 bucket under "datamine/", from the daily
+// workflow). Read-only, JSON only. updates.json/state.json change when a
+// new game update lands, so they're cached briefly; a recorded update's
+// per-table diffs don't change, so those are cached for a day.
+const DATAMINE_PATH = /^\/datamine-data\/([a-z]+\/[A-Za-z0-9_.\-/]+\.json)$/;
+const DATAMINE_LIST_CACHE = "public, max-age=300";
+const DATAMINE_DIFF_CACHE = "public, max-age=86400";
+
+export function datamineKey(pathname) {
+  const m = DATAMINE_PATH.exec(pathname);
+  if (!m || m[1].includes("..") || m[1].includes("//")) return null;
+  return `datamine/${m[1]}`;
+}
+
+async function handleDatamine(request, env, ctx) {
+  const json = (status, body, cacheControl) =>
+    new Response(body, {
+      status,
+      headers: {
+        "content-type": status === 200 ? "application/json; charset=utf-8" : "text/plain; charset=utf-8",
+        "cache-control": cacheControl,
+        "access-control-allow-origin": "*",
+      },
+    });
+  if (request.method !== "GET" && request.method !== "HEAD") return json(405, "Method not allowed", "no-store");
+  const url = new URL(request.url);
+  const key = datamineKey(url.pathname);
+  if (!key) return json(404, "Not found", "public, max-age=300");
+
+  const cacheKey = new Request(new URL(url.pathname, request.url).toString());
+  const cache = caches.default;
+  const hit = await cache.match(cacheKey);
+  if (hit) return request.method === "HEAD" ? new Response(null, hit) : hit;
+
+  const stored = await env.MIRROR.get(key);
+  if (!stored) return json(404, "Not found", "public, max-age=300");
+  const cacheControl = key.includes("/updates/") ? DATAMINE_DIFF_CACHE : DATAMINE_LIST_CACHE;
+  const res = json(200, stored.body, cacheControl);
+  ctx.waitUntil(cache.put(cacheKey, res.clone()));
+  return request.method === "HEAD" ? new Response(null, res) : res;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/mirror/")) return handleMirror(request, env, ctx);
+    if (url.pathname.startsWith("/datamine-data/")) return handleDatamine(request, env, ctx);
     return env.ASSETS.fetch(request);
   },
 };

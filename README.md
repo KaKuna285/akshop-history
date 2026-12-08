@@ -675,6 +675,41 @@ when the site's own code changes - its build watch paths exclude
 `akgcc-extra-data/*` and `cloudflare/*`. The two standalone Workers are
 set up the same way; see "Deploying the Cloudflare Workers" below.
 
+## Datamine (EN game-data changes)
+
+`akgcc-extra-data/datamine.py` records what changed in each new EN
+game-data update, for the `/datamine/` pages. It runs as the `datamine`
+job in the daily workflow, next to the normal data update:
+
+1. It makes a blobless, shallow clone of the
+   [ArknightsGamedata](https://github.com/ArknightsAssets/ArknightsGamedata)
+   mirror and compares its newest commit with the one recorded in
+   `datamine/en/state.json` in R2. Nothing new: done in seconds.
+2. For each EN table (`en/gamedata/excel/*.json`) that changed between
+   the two commits, it reads both versions straight from the mirror's git
+   history (no snapshot of old tables is kept anywhere) and writes a diff:
+   rows added, removed and changed, with field-level old/new values for
+   changed rows. See the docstring at the top of `datamine.py` for the
+   format.
+3. The results go to the `akshop-mirror` R2 bucket under `datamine/en/`,
+   **not** into this repo, so they don't grow it. The site Worker serves
+   them read-only at `/datamine-data/en/...` (`updates.json` lists every
+   update seen, newest first; `updates/<id>/<table>.json` is one table's
+   diff).
+
+The first run only records the current mirror commit as a baseline (past
+updates aren't backfilled); the first diff appears with the next EN update.
+
+**Setup** (once): dashboard → R2 → Manage API tokens → create a token with
+**Object Read & Write** on the `akshop-mirror` bucket. Then add three repo
+secrets (Settings → Secrets and variables → Actions): `R2_ACCOUNT_ID`
+(your Cloudflare account id), `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`
+(from the token). Until they exist, the job is skipped with a notice.
+
+To try it locally without R2: `python datamine.py --local /tmp/dm`
+(writes the same files under `/tmp/dm`), or diff two specific mirror
+commits with `--from <sha> --to <sha>`.
+
 ## Hands-off forever: why the scraper doesn't use GitHub's own schedule
 
 GitHub Actions supports a native `schedule:` cron trigger, and earlier

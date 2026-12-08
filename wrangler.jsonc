@@ -5,8 +5,9 @@
   "name": "akshop-history",
   "compatibility_date": "2024-09-23",
   // Only runs for /mirror/* (see assets.run_worker_first): the R2-backed
-  // copy of skin art and chibis (myrtle.moe, ArknightsAssets2). Every
-  // other path is a plain static file and never invokes it.
+  // copy of skin art and chibis (myrtle.moe, ArknightsAssets2), and
+  // /datamine-data/* (the datamine diffs, also in R2). Every other path is
+  // a plain static file and never invokes it.
   "main": "worker/index.js",
   "assets": {
     // Serve every file straight from the repo root -- this is a plain
@@ -14,7 +15,7 @@
     // throughout.
     "directory": "./",
     "binding": "ASSETS",
-    "run_worker_first": ["/mirror/*"],
+    "run_worker_first": ["/mirror/*", "/datamine-data/*"],
     // Not a single-page app: a path with no matching file should get a
     // real 404, not silently fall back to some other page's content.
     "not_found_handling": "404-page",
@@ -33,5 +34,17 @@
   // abuse. namespace_id must be unique within the Cloudflare account.
   "ratelimits": [
     { "name": "UPSTREAM_LIMITER", "namespace_id": "1003", "simple": { "limit": 60, "period": 60 } }
-  ]
+  ],
+  // Bindings for preview builds (Workers Builds runs `wrangler preview` for
+  // branches other than main, and fails without this block). Previews use
+  // the production bucket on purpose: the mirror only ever adds copies of
+  // upstream files to it, and a preview of the /datamine/ pages needs the
+  // real datamine data. The rate limiter gets its own namespace so preview
+  // traffic doesn't count against production's limit.
+  "previews": {
+    "r2_buckets": [{ "binding": "MIRROR", "bucket_name": "akshop-mirror" }],
+    "ratelimits": [
+      { "name": "UPSTREAM_LIMITER", "namespace_id": "1004", "simple": { "limit": 60, "period": 60 } }
+    ]
+  }
 }
