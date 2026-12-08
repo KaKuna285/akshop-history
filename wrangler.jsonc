@@ -34,5 +34,17 @@
   // abuse. namespace_id must be unique within the Cloudflare account.
   "ratelimits": [
     { "name": "UPSTREAM_LIMITER", "namespace_id": "1003", "simple": { "limit": 60, "period": 60 } }
-  ]
+  ],
+  // Bindings for preview builds (Workers Builds runs `wrangler preview` for
+  // branches other than main, and fails without this block). Previews use
+  // the production bucket on purpose: the mirror only ever adds copies of
+  // upstream files to it, and a preview of the /datamine/ pages needs the
+  // real datamine data. The rate limiter gets its own namespace so preview
+  // traffic doesn't count against production's limit.
+  "previews": {
+    "r2_buckets": [{ "binding": "MIRROR", "bucket_name": "akshop-mirror" }],
+    "ratelimits": [
+      { "name": "UPSTREAM_LIMITER", "namespace_id": "1004", "simple": { "limit": 60, "period": 60 } }
+    ]
+  }
 }
