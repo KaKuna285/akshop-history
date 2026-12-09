@@ -17,6 +17,7 @@ const Datamine = (function () {
     updates: () => getJson("updates.json"),
     state: () => getJson("state.json"),
     tableDiff: (updateId, table) => getJson(`updates/${encodeURIComponent(updateId)}/${encodeURIComponent(table)}.json`),
+    summary: (updateId) => getJson(`updates/${encodeURIComponent(updateId)}/summary.json`),
     mediaUpdates: () => getJson("media/updates.json"),
     media: (updateId) => getJson(`media/${encodeURIComponent(updateId)}.json`),
     // The site Worker's commit-pinned copy of an EN client file (see

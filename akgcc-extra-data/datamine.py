@@ -36,6 +36,7 @@ Usage:
                                         # diff two mirror commits (testing)
     --media-from/--media-to <sha>       the same for the media part (below)
     --only data|media                   run just one part
+    --rebuild-summaries                 (re)build every update's summary.json
 
 R2 credentials (repo secrets in the workflow): R2_ACCOUNT_ID,
 R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, and optionally R2_BUCKET
@@ -50,6 +51,8 @@ import subprocess
 import sys
 import tempfile
 from datetime import datetime, timezone
+
+from datamine_summary import build_summary
 
 MIRROR_REPO = "https://github.com/ArknightsAssets/ArknightsGamedata"
 SERVER = "en"  # EN only for now; the layout already has the server in it.
@@ -322,6 +325,49 @@ def diff_table(name, old, new):
 # --- main --------------------------------------------------------------------
 
 
+def write_summary(store, mirror, uid, new_sha, diffs):
+    """The readable summary (datamine_summary.py) next to the diffs. A
+    failure here is reported but doesn't lose the diffs: the update is
+    recorded without a summary, and --rebuild-summaries can add it later."""
+    cache = {}
+
+    def table(name):
+        if name not in cache:
+            cache[name] = mirror.read_table(new_sha, name)
+        return cache[name]
+
+    try:
+        summary = build_summary(diffs, table)
+    except Exception as exc:  # noqa: BLE001
+        import traceback
+
+        traceback.print_exc()
+        print(f"::warning::Couldn't build the summary for {uid}: {exc}")
+        return False
+    store.put_json(f"{PREFIX}/updates/{uid}/summary.json", summary)
+    print(f"Summary for {uid}: " + ", ".join(f"{k} {len(v)}" for k, v in summary.items() if v))
+    return True
+
+
+def rebuild_summaries(store):
+    """(Re)build summary.json for every recorded update, from the two mirror
+    commits each one recorded -- for updates recorded before summaries
+    existed, or after the summary rules change."""
+    updates = store.get_json(f"{PREFIX}/updates.json") or []
+    with tempfile.TemporaryDirectory() as workdir:
+        mirror = Mirror(workdir)
+        for u in updates:
+            old, new = u.get("prevUpstreamSha"), u.get("upstreamSha")
+            if not (old and new and mirror.fetch(old) and mirror.fetch(new)):
+                print(f"{u.get('id')}: commits not available, skipped.")
+                continue
+            diffs = {}
+            for table in u.get("tables", {}):
+                diffs[table] = diff_table(table, mirror.read_table(old, table), mirror.read_table(new, table))
+            u["hasSummary"] = write_summary(store, mirror, u["id"], new, diffs)
+    store.put_json(f"{PREFIX}/updates.json", updates)
+
+
 def update_id(committed_at, sha):
     """"2026-11-30-50489b2": sortable, readable, and unique even when two
     updates share a data version (hotfixes)."""
@@ -371,6 +417,7 @@ def run(store, old_sha=None, new_sha=None):
         committed_at = mirror.commit_date(en_sha)
         uid = update_id(committed_at, en_sha)
         summary = {}
+        diffs = {}
         for table in tables:
             diff = diff_table(
                 table,
@@ -383,6 +430,8 @@ def run(store, old_sha=None, new_sha=None):
                 continue  # only formatting/key order changed
             store.put_json(f"{PREFIX}/updates/{uid}/{table}.json", diff)
             summary[table] = counts
+            diffs[table] = diff
+        has_summary = write_summary(store, mirror, uid, new_sha, diffs)
 
         updates = store.get_json(f"{PREFIX}/updates.json") or []
         updates = [u for u in updates if u.get("id") != uid]
@@ -397,6 +446,7 @@ def run(store, old_sha=None, new_sha=None):
                 "committedAt": committed_at,
                 "detectedAt": new_state["checkedAt"],
                 "tables": summary,
+                "hasSummary": has_summary,
             },
         )
         updates.sort(key=lambda u: u["committedAt"], reverse=True)
@@ -532,6 +582,7 @@ def main():
     parser.add_argument("--media-from", dest="media_old", metavar="SHA", help="previous asset commit (default: media-state.json)")
     parser.add_argument("--media-to", dest="media_new", metavar="SHA", help="new asset commit (default: latest)")
     parser.add_argument("--only", choices=["data", "media"], help="run only one of the two parts")
+    parser.add_argument("--rebuild-summaries", action="store_true", help="only (re)build summary.json for every recorded update")
     args = parser.parse_args()
     for sha in (args.old, args.new, args.media_old, args.media_new):
         if sha is not None and not re.fullmatch(r"[0-9a-f]{40}", sha):
@@ -543,6 +594,9 @@ def main():
         store = R2Store()
     else:
         sys.exit("No R2 credentials (R2_ACCOUNT_ID etc.) and no --local DIR given.")
+    if args.rebuild_summaries:
+        rebuild_summaries(store)
+        return
     # The two parts are independent: one failing doesn't stop the other,
     # but still fails the run (so it shows up red in Actions).
     failed = False

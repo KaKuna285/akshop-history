@@ -297,3 +297,125 @@
 #dmContent > h2 {
   margin: 8px 0;
 }
+/* ---- /datamine/update/ ---- */
+.dmNotes h1 {
+  margin: 4px 0 12px !important;
+}
+.dmSectionBlock {
+  margin-top: 22px;
+}
+.dmSectionBlock > h2 {
+  border-bottom: 1px solid #555;
+  padding-bottom: 4px;
+  margin-bottom: 10px !important;
+}
+.dmSubhead {
+  margin: 14px 0 6px;
+  color: #bbb;
+  font-weight: bold;
+}
+.dmCards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 10px;
+}
+.dmEntry {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
+  background: #2b2b2b;
+  border: 1px solid #444;
+  border-radius: 6px;
+  padding: 8px;
+}
+.dmEntryText {
+  grid-template-columns: 1fr;
+}
+.dmEntryWide {
+  grid-column: 1 / -1;
+}
+.dmEntryTitle {
+  font-weight: bold;
+  font-size: 1.05em;
+}
+.dmBadge {
+  font-size: 0.75em;
+  font-weight: normal;
+  background: #555;
+  border-radius: 999px;
+  padding: 1px 8px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.dmStars {
+  color: #fdd663;
+  letter-spacing: 1px;
+}
+.dmBlurb {
+  color: #bbb;
+  font-size: 0.9em;
+  margin-top: 4px;
+}
+.dmIcon,
+.dmIconSmall,
+.dmArtTall,
+.dmBanner {
+  display: block;
+  object-fit: contain;
+  cursor: zoom-in;
+  background: repeating-conic-gradient(#3a3a3a 0% 25%, #303030 0% 50%) 50% / 16px 16px;
+  border-radius: 4px;
+}
+.dmIcon {
+  width: 80px;
+  height: 80px;
+}
+.dmIconSmall {
+  width: 48px;
+  height: 48px;
+}
+.dmArtTall {
+  width: 140px;
+  height: 200px;
+}
+.dmBanner {
+  width: 360px;
+  max-width: 100%;
+  height: auto;
+  min-height: 60px;
+}
+.dmNoArt {
+  cursor: default;
+  background: #333;
+}
+.dmArtRow {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+.dmHandNotes {
+  background: #2f2f2f;
+  border-left: 4px solid #8ab4f8;
+  border-radius: 4px;
+  padding: 8px 14px;
+  margin-bottom: 12px;
+}
+.dmHandNotes p,
+.dmHandNotes ul {
+  margin: 6px 0;
+}
+.dmHandNotes ul {
+  padding-left: 20px;
+  list-style: disc;
+}
+.dmTableCounts {
+  columns: 3 220px;
+  font-family: monospace;
+}
+.dmHandNotes h2,
+.dmHandNotes h3,
+.dmHandNotes h4 {
+  font-weight: bold;
+  margin: 8px 0 4px;
+}

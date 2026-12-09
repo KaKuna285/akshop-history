@@ -29,7 +29,13 @@
           el("td", { text: Datamine.formatDate(u.committedAt) }),
           el("td", { text: `${u.prevDataVersion || "?"} → ${u.dataVersion || "?"}` }),
           el("td", { text: String(Object.keys(u.tables || {}).length) }),
-          el("td", {}, el("a", { href: `/datamine/raw/?update=${encodeURIComponent(u.id)}`, text: "Raw diffs" })),
+          el(
+            "td",
+            {},
+            el("a", { href: `/datamine/update/?id=${encodeURIComponent(u.id)}`, text: "Notes" }),
+            " \u00b7 ",
+            el("a", { href: `/datamine/raw/?update=${encodeURIComponent(u.id)}`, text: "Raw diffs" }),
+          ),
         ),
       );
     }
