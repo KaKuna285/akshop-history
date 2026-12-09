@@ -718,7 +718,19 @@ secrets (Settings → Secrets and variables → Actions): `R2_ACCOUNT_ID`
 (your Cloudflare account id), `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`
 (from the token). Until they exist, the job is skipped with a notice.
 
-**Pages**: `/datamine/` lists the recorded updates; `/datamine/media/`
+**Readable notes.** For each update the job also writes `summary.json`
+(`akgcc-extra-data/datamine_summary.py`): new operators, outfits, banners,
+events (new and rescheduled), enemies and items, plus number changes to
+operator stats and skills, with ids resolved to names from the new tables.
+`/datamine/update/?id=<update id>` shows it, with art matched by file name
+from the image list of the client update released within a few days of it.
+A Markdown file at `datamine/notes/<update id>.md` in this repo is shown at
+the top of that update's page (see `datamine/notes/README.md`). After
+changing the summary rules, run the workflow with
+`datamine_rebuild_summaries` = `yes` to rebuild every update's summary.
+
+**Pages**: `/datamine/` lists the recorded updates; `/datamine/update/`
+shows one update as readable notes; `/datamine/media/`
 shows one client update's new images by category and folder;
 `/datamine/raw/`
 browses one update's diffs table by table (filter by id or text, added /

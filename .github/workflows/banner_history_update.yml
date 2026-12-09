@@ -28,6 +28,12 @@ on:
         description: "Datamine media test: newer asset commit (full SHA, blank = latest)"
         required: false
         default: ""
+      # "yes": only (re)build the readable summaries of every recorded
+      # update (after the summary rules change), nothing else.
+      datamine_rebuild_summaries:
+        description: "Datamine: only rebuild every update's readable summary (yes/blank)"
+        required: false
+        default: ""
 # One run at a time: a manual run started while the daily one is still
 # going waits for it instead of racing it to commit the same files.
 concurrency:
@@ -42,7 +48,7 @@ jobs:
   run:
     name: Update banner history
     # Skipped for a datamine test run (see the inputs above).
-    if: inputs.datamine_from == '' && inputs.media_from == ''
+    if: inputs.datamine_from == '' && inputs.media_from == '' && inputs.datamine_rebuild_summaries == ''
     runs-on: ubuntu-latest
     # A normal run takes a few minutes; a hung wiki request shouldn't be
     # able to hold the concurrency slot for GitHub's default 6 hours.
@@ -200,9 +206,12 @@ jobs:
           DATAMINE_TO: ${{ inputs.datamine_to }}
           MEDIA_FROM: ${{ inputs.media_from }}
           MEDIA_TO: ${{ inputs.media_to }}
+          REBUILD_SUMMARIES: ${{ inputs.datamine_rebuild_summaries }}
         # The inputs go through env vars, never straight into the script
         # text, and datamine.py only accepts full hex SHAs for them.
-        run: python datamine.py ${DATAMINE_FROM:+--from "$DATAMINE_FROM"} ${DATAMINE_TO:+--to "$DATAMINE_TO"} ${MEDIA_FROM:+--media-from "$MEDIA_FROM"} ${MEDIA_TO:+--media-to "$MEDIA_TO"}
+        run: |
+          if [ "$REBUILD_SUMMARIES" = "yes" ]; then python datamine.py --rebuild-summaries; exit; fi
+          python datamine.py ${DATAMINE_FROM:+--from "$DATAMINE_FROM"} ${DATAMINE_TO:+--to "$DATAMINE_TO"} ${MEDIA_FROM:+--media-from "$MEDIA_FROM"} ${MEDIA_TO:+--media-to "$MEDIA_TO"}
       - name: Note when R2 isn't set up
         if: env.R2_ACCOUNT_ID == ''
         working-directory: .
