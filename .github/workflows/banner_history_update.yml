@@ -18,8 +18,8 @@ on:
         description: "Datamine test: newer mirror commit (full SHA, blank = latest)"
         required: false
         default: ""
-      # The same for the media part: commits of the `en` branch of
-      # ArknightsAssets/ArknightsAssets2.
+      # The same for the media part: commits of the server's branch (`en`,
+      # `cn`) of ArknightsAssets/ArknightsAssets2.
       media_from:
         description: "Datamine media test: older asset commit (full SHA)"
         required: false
@@ -28,6 +28,14 @@ on:
         description: "Datamine media test: newer asset commit (full SHA, blank = latest)"
         required: false
         default: ""
+      # Which server the test commits above are for. A normal run (no test
+      # commits) always does both servers.
+      datamine_server:
+        description: "Datamine test: server the commits are for"
+        required: false
+        type: choice
+        options: [en, cn]
+        default: en
       # "yes": only (re)build the readable summaries of every recorded
       # update (after the summary rules change), nothing else.
       datamine_rebuild_summaries:
@@ -166,12 +174,12 @@ jobs:
             exit 1
           fi
   datamine:
-    # What changed in each new EN game-data update, for the site's
+    # What changed in each new EN and CN game-data update, for the site's
     # /datamine/ pages (see akgcc-extra-data/datamine.py). Independent of
     # the job above: it commits nothing to this repo -- its results go to
     # the R2 bucket, served at /datamine-data/* by worker/index.js -- and a
     # failure here doesn't touch the daily data or its problem issue.
-    name: Record EN game-data changes and new images (datamine)
+    name: Record EN/CN game-data changes and new images (datamine)
     runs-on: ubuntu-latest
     # A run with no new update takes seconds; one with an update well under
     # a minute (only the changed tables are downloaded).
@@ -199,7 +207,7 @@ jobs:
       - name: Install dependencies
         if: env.R2_ACCOUNT_ID != ''
         run: pip install -r requirements-datamine.txt
-      - name: Diff the newest EN game data against the last update seen
+      - name: Diff the newest EN and CN game data against the last update seen
         if: env.R2_ACCOUNT_ID != ''
         env:
           DATAMINE_FROM: ${{ inputs.datamine_from }}
@@ -207,11 +215,23 @@ jobs:
           MEDIA_FROM: ${{ inputs.media_from }}
           MEDIA_TO: ${{ inputs.media_to }}
           REBUILD_SUMMARIES: ${{ inputs.datamine_rebuild_summaries }}
+          TEST_SERVER: ${{ inputs.datamine_server }}
         # The inputs go through env vars, never straight into the script
         # text, and datamine.py only accepts full hex SHAs for them.
+        # Each server runs even if the other fails; any failure fails the step.
         run: |
-          if [ "$REBUILD_SUMMARIES" = "yes" ]; then python datamine.py --rebuild-summaries; exit; fi
-          python datamine.py ${DATAMINE_FROM:+--from "$DATAMINE_FROM"} ${DATAMINE_TO:+--to "$DATAMINE_TO"} ${MEDIA_FROM:+--media-from "$MEDIA_FROM"} ${MEDIA_TO:+--media-to "$MEDIA_TO"}
+          failed=0
+          if [ "$REBUILD_SUMMARIES" = "yes" ]; then
+            for s in en cn; do python datamine.py --server "$s" --rebuild-summaries || failed=1; done
+            exit $failed
+          fi
+          if [ -n "$DATAMINE_FROM$DATAMINE_TO$MEDIA_FROM$MEDIA_TO" ]; then
+            case "$TEST_SERVER" in en|cn) ;; *) TEST_SERVER=en ;; esac
+            python datamine.py --server "$TEST_SERVER" ${DATAMINE_FROM:+--from "$DATAMINE_FROM"} ${DATAMINE_TO:+--to "$DATAMINE_TO"} ${MEDIA_FROM:+--media-from "$MEDIA_FROM"} ${MEDIA_TO:+--media-to "$MEDIA_TO"}
+            exit
+          fi
+          for s in en cn; do python datamine.py --server "$s" || failed=1; done
+          exit $failed
       - name: Note when R2 isn't set up
         if: env.R2_ACCOUNT_ID == ''
         working-directory: .

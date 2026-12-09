@@ -675,11 +675,13 @@ when the site's own code changes - its build watch paths exclude
 `akgcc-extra-data/*` and `cloudflare/*`. The two standalone Workers are
 set up the same way; see "Deploying the Cloudflare Workers" below.
 
-## Datamine (EN game-data changes)
+## Datamine (EN and CN game-data changes)
 
-`akgcc-extra-data/datamine.py` records what changed in each new EN
+`akgcc-extra-data/datamine.py` records what changed in each new
 game-data update, for the `/datamine/` pages. It runs as the `datamine`
-job in the daily workflow, next to the normal data update:
+job in the daily workflow, next to the normal data update, once per server
+(`--server en` and `--server cn`; everything below is the same for both,
+with `en` swapped for `cn`, and the pages switch with `?server=cn`):
 
 1. It makes a blobless, shallow clone of the
    [ArknightsGamedata](https://github.com/ArknightsAssets/ArknightsGamedata)
@@ -703,7 +705,9 @@ updates aren't backfilled); the first diff appears with the next EN update.
 **New images.** The same job also lists the images each EN *client*
 update adds or replaces. The client's files are dumped to the `en` branch
 of [ArknightsAssets2](https://github.com/ArknightsAssets/ArknightsAssets2),
-one commit per client update, so comparing two commits' trees (no file
+one update per series of commits ending in a "segment hot_update_list"
+commit (the script only takes those, so a big CN update that is still
+being pushed is picked up whole the next day), so comparing two commits' trees (no file
 contents needed) gives the list. Only the list goes to R2
 (`datamine/en/media/`); the `/datamine/media/` gallery loads each image
 through the site Worker's `/mirror/aa2en/<commit>/<path>` route, which
@@ -724,7 +728,8 @@ events (new and rescheduled), enemies and items, plus number changes to
 operator stats and skills, with ids resolved to names from the new tables.
 `/datamine/update/?id=<update id>` shows it, with art matched by file name
 from the image list of the client update released within a few days of it.
-A Markdown file at `datamine/notes/<update id>.md` in this repo is shown at
+A Markdown file at `datamine/notes/<update id>.md` (CN:
+`datamine/notes/cn/<update id>.md`) in this repo is shown at
 the top of that update's page (see `datamine/notes/README.md`). After
 changing the summary rules, run the workflow with
 `datamine_rebuild_summaries` = `yes` to rebuild every update's summary.
@@ -739,10 +744,11 @@ removed / changed, link to a view with `?update=<id>&table=<name>`).
 **Test run**: Actions → "Update banner history" → Run workflow, with
 `datamine_from` (and optionally `datamine_to`) set to full commit SHAs of
 the mirror, records that range as an update; `media_from` / `media_to` do
-the same for the image list. Such a run skips the normal data update.
+the same for the image list, and `datamine_server` says which server
+they belong to. Such a run skips the normal data update.
 
 To try it locally without R2: `python datamine.py --local /tmp/dm`
-(writes the same files under `/tmp/dm`), or diff two specific mirror
+(writes the same files under `/tmp/dm`; add `--server cn` for CN), or diff two specific mirror
 commits with `--from <sha> --to <sha>`.
 
 ## Hands-off forever: why the scraper doesn't use GitHub's own schedule

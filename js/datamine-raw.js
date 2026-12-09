@@ -199,7 +199,7 @@
       const state = await Datamine.state().catch(() => null);
       status(
         state
-          ? `No updates recorded yet. Watching from data version ${state.dataVersion}; the first diff appears with the next EN game update.`
+          ? `No updates recorded yet. Watching from data version ${state.dataVersion}; the first diff appears with the next ${Datamine.SERVER_NAME} game update.`
           : "No datamine data yet.",
       );
       return;

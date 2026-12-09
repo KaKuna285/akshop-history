@@ -419,3 +419,25 @@
   font-weight: bold;
   margin: 8px 0 4px;
 }
+
+/* EN/CN switch next to the page title (added by datamine-common.js). */
+.dmServerSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 12px;
+  flex-shrink: 0;
+}
+.dmServerSwitch a {
+  color: #bbb;
+  text-decoration: none;
+  font-size: 0.95em;
+  padding: 2px 8px;
+  border: 1px solid #555;
+  border-radius: 4px;
+}
+.dmServerSwitch a[aria-current] {
+  color: #fff;
+  background: #444;
+  border-color: #888;
+}

@@ -1,6 +1,6 @@
-"""Datamine: record what changed in each new EN game-data update.
+"""Datamine: record what changed in each new game-data update (EN or CN).
 
-Compares the EN game-data tables (en/gamedata/excel/*.json) on the
+Compares one server's game-data tables (<server>/gamedata/excel/*.json) on the
 ArknightsAssets/ArknightsGamedata mirror between the last update this
 script saw and the mirror's current one, and writes a structured diff per
 table. The site's /datamine/ pages read the results.
@@ -32,6 +32,7 @@ field, "new" missing = removed field).
 Usage:
     python datamine.py                  # workflow: uses R2 (env vars below)
     python datamine.py --local <dir>    # writes to <dir> instead of R2
+    --server en|cn                      which server (default en)
     python datamine.py --local <dir> --from <sha> --to <sha>
                                         # diff two mirror commits (testing)
     --media-from/--media-to <sha>       the same for the media part (below)
@@ -55,9 +56,20 @@ from datetime import datetime, timezone
 from datamine_summary import build_summary
 
 MIRROR_REPO = "https://github.com/ArknightsAssets/ArknightsGamedata"
-SERVER = "en"  # EN only for now; the layout already has the server in it.
+SERVERS = ("en", "cn")
+SERVER = "en"
 PREFIX = f"datamine/{SERVER}"
 EXCEL_DIR = f"{SERVER}/gamedata/excel"
+
+
+def set_server(server):
+    """Point every path below at one server (see SERVERS)."""
+    global SERVER, PREFIX, EXCEL_DIR, ASSETS_BRANCH, MEDIA_PREFIX
+    SERVER = server
+    PREFIX = f"datamine/{server}"
+    EXCEL_DIR = f"{server}/gamedata/excel"
+    ASSETS_BRANCH = server
+    MEDIA_PREFIX = f"{PREFIX}/media"
 
 # How deep split_rows() may go looking for records (root = 0).
 MAX_SPLIT_DEPTH = 3
@@ -160,8 +172,8 @@ class Mirror:
         return self._git("show", "-s", "--format=%cI", sha).decode().strip()
 
     def last_change(self, old, new):
-        """The newest commit up to `new` that touched the EN tables (the mirror
-        also gets CN/JP/KR-only commits after it), for the update's id and
+        """The newest commit up to `new` that touched this server's tables (the
+        mirror also gets commits for the other servers after it), for the update's id and
         date. Needs the history between the two commits, so this deepens the
         clone back to `old` first -- commits and trees only, which is cheap."""
         try:
@@ -170,8 +182,22 @@ class Mirror:
             sha = self._git("log", "-1", "--format=%H", new, "--", EXCEL_DIR).decode().strip()
             return sha or new
         except subprocess.CalledProcessError as exc:
-            print(f"Can't find the last EN commit: {exc.stderr.decode().strip()}")
+            print(f"Can't find the last {SERVER} commit: {exc.stderr.decode().strip()}")
             return new
+
+    def last_complete(self, marker="segment hot_update_list", depth=300):
+        """The newest commit whose message ends with `marker`. The asset dump
+        pushes one client update as several commits ("segment 1931/7680",
+        ..., "segment hot_update_list"); the marker one is the last, so a
+        run that lands while a big update is still being pushed waits for
+        it instead of recording half of it. None if there's none nearby."""
+        self._git("fetch", "--quiet", "--depth", str(depth), "--filter=blob:none", "origin")
+        out = self._git("log", "--format=%H %s", "FETCH_HEAD").decode()
+        for line in out.splitlines():
+            sha, _, subject = line.partition(" ")
+            if subject.strip().endswith(marker):
+                return sha
+        return None
 
     def changed_tables(self, old, new):
         out = self._git("diff", "--name-only", old, new, "--", EXCEL_DIR).decode()
@@ -458,8 +484,9 @@ def run(store, old_sha=None, new_sha=None):
 
 # --- media (new client files) -------------------------------------------------
 #
-# The EN game client's own files are dumped to the `en` branch of
-# ArknightsAssets/ArknightsAssets2, one commit per client update. Comparing
+# Each game client's own files are dumped to a branch (`en`, `cn`) of
+# ArknightsAssets/ArknightsAssets2, one update ending in a
+# "segment hot_update_list" commit (see Mirror.last_complete). Comparing
 # two commits' trees (no file contents needed) lists every image the update
 # added or replaced. Only that list is stored, under
 #
@@ -470,7 +497,7 @@ def run(store, old_sha=None, new_sha=None):
 #                                                   {"path", "status", "category"}]}
 #
 # The /datamine/media/ page shows the images through the site Worker's
-# /mirror/aa2en/<sha>/<path> route, which copies each one into R2 the
+# /mirror/aa2<server>/<sha>/<path> route, which copies each one into R2 the
 # first time it's viewed (pinned to the commit, so it stays viewable even
 # if the dump later changes or drops it).
 
@@ -480,7 +507,7 @@ MEDIA_PREFIX = f"{PREFIX}/media"
 MEDIA_EXTS = (".png", ".jpg")
 
 # (category, path prefixes) -- first match wins, checked against the path
-# with "assets/dyn/" and the "[[en]]/" localisation folder removed.
+# with "assets/dyn/" and any "[[en]]/"-style localisation folder removed.
 MEDIA_CATEGORIES = [
     ("banners", ("arts/ui/homebanners/", "ui/gacha/")),
     ("skins", ("arts/characters/", "arts/charportraits/", "arts/charavatars/",
@@ -495,7 +522,7 @@ MEDIA_CATEGORIES = [
 
 
 def media_category(path):
-    rel = path.removeprefix("assets/dyn/").removeprefix("[[en]]/")
+    rel = re.sub(r"^\[\[\w+\]\]/", "", path.removeprefix("assets/dyn/"))
     for category, prefixes in MEDIA_CATEGORIES:
         if rel.startswith(prefixes):
             return category
@@ -523,7 +550,10 @@ def run_media(store, old_sha=None, new_sha=None):
             if not mirror.fetch(new_sha):
                 sys.exit(f"Asset commit {new_sha} not found.")
         else:
-            new_sha = mirror.head()
+            new_sha = mirror.last_complete()
+            if new_sha is None:
+                print("Media: no finished client update in the dump's recent history, skipping.")
+                return
         state = store.get_json(f"{PREFIX}/media-state.json")
         if old_sha is None and state:
             old_sha = state.get("upstreamSha")
@@ -577,6 +607,7 @@ def run_media(store, old_sha=None, new_sha=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--local", metavar="DIR", help="write to DIR instead of R2")
+    parser.add_argument("--server", choices=SERVERS, default="en", help="game server (default en)")
     parser.add_argument("--from", dest="old", metavar="SHA", help="previous mirror commit (default: state.json)")
     parser.add_argument("--to", dest="new", metavar="SHA", help="new mirror commit (default: mirror HEAD)")
     parser.add_argument("--media-from", dest="media_old", metavar="SHA", help="previous asset commit (default: media-state.json)")
@@ -588,6 +619,7 @@ def main():
         if sha is not None and not re.fullmatch(r"[0-9a-f]{40}", sha):
             sys.exit(f"Not a full commit SHA: {sha!r}")
 
+    set_server(args.server)
     if args.local:
         store = LocalStore(args.local)
     elif os.environ.get("R2_ACCOUNT_ID"):
@@ -609,7 +641,7 @@ def main():
             import traceback
 
             traceback.print_exc()
-            print(f"::error::datamine {part} part failed: {exc}")
+            print(f"::error::datamine {SERVER} {part} part failed: {exc}")
             failed = True
     if failed:
         sys.exit(1)
