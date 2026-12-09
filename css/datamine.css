@@ -185,3 +185,115 @@
 #dmContent [hidden] {
   display: none !important;
 }
+/* ---- /datamine/media/ ---- */
+.dmChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.dmChip {
+  background: #2b2b2b;
+  color: #ddd;
+  border: 1px solid #555;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+.dmChip.active {
+  background: #555;
+  border-color: #aaa;
+  font-weight: bold;
+}
+.dmFolder {
+  font-family: monospace;
+  font-size: 0.95em;
+  color: #aaa;
+  margin: 18px 0 6px;
+  word-break: break-all;
+}
+.dmGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+}
+.dmCard {
+  margin: 0;
+  background: #2b2b2b;
+  border: 1px solid #444;
+  border-radius: 4px;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.dmCard:hover,
+.dmCard:focus {
+  border-color: #8ab4f8;
+  outline: none;
+}
+.dmThumb {
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* A checkerboard, so transparent art is visible against it. */
+  background: repeating-conic-gradient(#3a3a3a 0% 25%, #303030 0% 50%) 50% / 16px 16px;
+}
+.dmThumb img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.dmImgError {
+  color: #999;
+  font-size: 0.9em;
+}
+.dmCard figcaption {
+  padding: 4px 6px;
+  font-size: 0.8em;
+  word-break: break-all;
+}
+#dmMoreMedia {
+  margin-top: 12px;
+}
+#dmLightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+#dmLightbox[hidden] {
+  display: none;
+}
+.dmLightboxBar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  color: #ddd;
+  margin-bottom: 8px;
+  max-width: 100%;
+}
+.dmLightboxBar code {
+  word-break: break-all;
+}
+.dmLightboxBar a {
+  color: #8ab4f8;
+  white-space: nowrap;
+}
+#dmLightboxImg {
+  max-width: 100%;
+  max-height: calc(100vh - 80px);
+  object-fit: contain;
+  background: repeating-conic-gradient(#3a3a3a 0% 25%, #303030 0% 50%) 50% / 16px 16px;
+}
+.dmSection {
+  margin-top: 24px !important;
+}
+#dmContent > h2 {
+  margin: 8px 0;
+}

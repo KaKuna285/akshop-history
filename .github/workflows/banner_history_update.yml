@@ -18,6 +18,16 @@ on:
         description: "Datamine test: newer mirror commit (full SHA, blank = latest)"
         required: false
         default: ""
+      # The same for the media part: commits of the `en` branch of
+      # ArknightsAssets/ArknightsAssets2.
+      media_from:
+        description: "Datamine media test: older asset commit (full SHA)"
+        required: false
+        default: ""
+      media_to:
+        description: "Datamine media test: newer asset commit (full SHA, blank = latest)"
+        required: false
+        default: ""
 # One run at a time: a manual run started while the daily one is still
 # going waits for it instead of racing it to commit the same files.
 concurrency:
@@ -32,7 +42,7 @@ jobs:
   run:
     name: Update banner history
     # Skipped for a datamine test run (see the inputs above).
-    if: inputs.datamine_from == ''
+    if: inputs.datamine_from == '' && inputs.media_from == ''
     runs-on: ubuntu-latest
     # A normal run takes a few minutes; a hung wiki request shouldn't be
     # able to hold the concurrency slot for GitHub's default 6 hours.
@@ -155,7 +165,7 @@ jobs:
     # the job above: it commits nothing to this repo -- its results go to
     # the R2 bucket, served at /datamine-data/* by worker/index.js -- and a
     # failure here doesn't touch the daily data or its problem issue.
-    name: Record EN game-data changes (datamine)
+    name: Record EN game-data changes and new images (datamine)
     runs-on: ubuntu-latest
     # A run with no new update takes seconds; one with an update well under
     # a minute (only the changed tables are downloaded).
@@ -188,9 +198,11 @@ jobs:
         env:
           DATAMINE_FROM: ${{ inputs.datamine_from }}
           DATAMINE_TO: ${{ inputs.datamine_to }}
+          MEDIA_FROM: ${{ inputs.media_from }}
+          MEDIA_TO: ${{ inputs.media_to }}
         # The inputs go through env vars, never straight into the script
         # text, and datamine.py only accepts full hex SHAs for them.
-        run: python datamine.py ${DATAMINE_FROM:+--from "$DATAMINE_FROM"} ${DATAMINE_TO:+--to "$DATAMINE_TO"}
+        run: python datamine.py ${DATAMINE_FROM:+--from "$DATAMINE_FROM"} ${DATAMINE_TO:+--to "$DATAMINE_TO"} ${MEDIA_FROM:+--media-from "$MEDIA_FROM"} ${MEDIA_TO:+--media-to "$MEDIA_TO"}
       - name: Note when R2 isn't set up
         if: env.R2_ACCOUNT_ID == ''
         working-directory: .

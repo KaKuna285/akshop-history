@@ -25,13 +25,22 @@
     </div>
     <div id="dmContent">
       <p class="dmMuted">
-        What changed in each EN game-data update, found by comparing the game's data tables before
-        and after. Readable notes per update are coming; for now each update links to its raw diffs.
+        What changed in each EN update: the game's data tables compared before and after, and the
+        images the game client added. Readable notes per update are coming.
       </p>
+      <h2>Game data</h2>
       <div id="dmStatus" class="dmMuted">Loading&hellip;</div>
       <table class="dmUpdateList" id="dmUpdateList" hidden>
         <thead>
           <tr><th>Released</th><th>Data version</th><th>Changed tables</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <h2 class="dmSection">New images</h2>
+      <div id="dmMediaStatus" class="dmMuted">Loading&hellip;</div>
+      <table class="dmUpdateList" id="dmMediaList" hidden>
+        <thead>
+          <tr><th>Released</th><th>Images</th><th>Biggest groups</th><th></th></tr>
         </thead>
         <tbody></tbody>
       </table>

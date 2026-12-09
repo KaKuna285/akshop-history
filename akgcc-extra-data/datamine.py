@@ -34,6 +34,8 @@ Usage:
     python datamine.py --local <dir>    # writes to <dir> instead of R2
     python datamine.py --local <dir> --from <sha> --to <sha>
                                         # diff two mirror commits (testing)
+    --media-from/--media-to <sha>       the same for the media part (below)
+    --only data|media                   run just one part
 
 R2 credentials (repo secrets in the workflow): R2_ACCOUNT_ID,
 R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, and optionally R2_BUCKET
@@ -122,11 +124,12 @@ class Mirror:
     contents fetched on demand, so reading a few tables at two commits
     costs a few tens of MB rather than the whole repo."""
 
-    def __init__(self, workdir):
-        self.dir = os.path.join(workdir, "mirror")
+    def __init__(self, workdir, repo=MIRROR_REPO, branch=None, name="mirror"):
+        self.dir = os.path.join(workdir, name)
+        branch_args = ["--branch", branch] if branch else []
         self._git(
             "clone", "--quiet", "--depth", "1", "--filter=blob:none",
-            "--no-checkout", MIRROR_REPO, self.dir, cwd=workdir,
+            "--no-checkout", *branch_args, repo, self.dir, cwd=workdir,
         )
 
     def _git(self, *args, cwd=None):
@@ -403,13 +406,134 @@ def run(store, old_sha=None, new_sha=None):
         print(f"Recorded update {uid}: {len(summary)} tables changed.")
 
 
+# --- media (new client files) -------------------------------------------------
+#
+# The EN game client's own files are dumped to the `en` branch of
+# ArknightsAssets/ArknightsAssets2, one commit per client update. Comparing
+# two commits' trees (no file contents needed) lists every image the update
+# added or replaced. Only that list is stored, under
+#
+#     datamine/<server>/media-state.json          last asset commit processed
+#     datamine/<server>/media/updates.json        every asset update seen, newest
+#                                                 first, with per-category counts
+#     datamine/<server>/media/<id>.json           {"upstreamSha", "files": [
+#                                                   {"path", "status", "category"}]}
+#
+# The /datamine/media/ page shows the images through the site Worker's
+# /mirror/aa2en/<sha>/<path> route, which copies each one into R2 the
+# first time it's viewed (pinned to the commit, so it stays viewable even
+# if the dump later changes or drops it).
+
+ASSETS_REPO = "https://github.com/ArknightsAssets/ArknightsAssets2"
+ASSETS_BRANCH = SERVER
+MEDIA_PREFIX = f"{PREFIX}/media"
+MEDIA_EXTS = (".png", ".jpg")
+
+# (category, path prefixes) -- first match wins, checked against the path
+# with "assets/dyn/" and the "[[en]]/" localisation folder removed.
+MEDIA_CATEGORIES = [
+    ("banners", ("arts/ui/homebanners/", "ui/gacha/")),
+    ("skins", ("arts/characters/", "arts/charportraits/", "arts/charavatars/",
+               "arts/shopskinportraits/", "ui/skin/")),
+    ("enemies", ("arts/enemies/",)),
+    ("events", ("activity/", "retro/", "crisisv2seasons/", "ui/activity/")),
+    ("story", ("avg/",)),
+    ("shop", ("arts/shop/",)),
+    ("items", ("arts/items/", "arts/skills/", "arts/building/")),
+    ("ui", ("ui/", "arts/ui/")),
+]
+
+
+def media_category(path):
+    rel = path.removeprefix("assets/dyn/").removeprefix("[[en]]/")
+    for category, prefixes in MEDIA_CATEGORIES:
+        if rel.startswith(prefixes):
+            return category
+    return "other"
+
+
+def changed_media(mirror, old, new):
+    out = mirror._git(
+        "-c", "core.quotePath=false", "diff", "--name-status", "--no-renames", "-z",
+        old, new, "--", "assets/dyn",
+    ).decode("utf-8")
+    parts = out.split("\0")
+    files = []
+    for status, path in zip(parts[0::2], parts[1::2]):
+        if status in ("A", "M") and path.lower().endswith(MEDIA_EXTS):
+            files.append({"path": path, "status": status, "category": media_category(path)})
+    files.sort(key=lambda f: (f["category"], f["path"]))
+    return files
+
+
+def run_media(store, old_sha=None, new_sha=None):
+    with tempfile.TemporaryDirectory() as workdir:
+        mirror = Mirror(workdir, ASSETS_REPO, ASSETS_BRANCH, name="assets")
+        if new_sha:
+            if not mirror.fetch(new_sha):
+                sys.exit(f"Asset commit {new_sha} not found.")
+        else:
+            new_sha = mirror.head()
+        state = store.get_json(f"{PREFIX}/media-state.json")
+        if old_sha is None and state:
+            old_sha = state.get("upstreamSha")
+        new_state = {
+            "upstreamSha": new_sha,
+            "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        }
+        if old_sha is None:
+            print(f"Media: no previous state, recording {new_sha[:7]} as the baseline.")
+            store.put_json(f"{PREFIX}/media-state.json", new_state)
+            if store.get_json(f"{MEDIA_PREFIX}/updates.json") is None:
+                store.put_json(f"{MEDIA_PREFIX}/updates.json", [])
+            return
+        if old_sha == new_sha:
+            print(f"Media: assets still at {new_sha[:7]}, nothing new.")
+            return
+        if not mirror.fetch(old_sha):
+            print("Media: previous asset commit is gone, starting a new baseline.")
+            store.put_json(f"{PREFIX}/media-state.json", new_state)
+            return
+
+        files = changed_media(mirror, old_sha, new_sha)
+        if not files:
+            print(f"Media: assets moved to {new_sha[:7]} with no new images.")
+            store.put_json(f"{PREFIX}/media-state.json", new_state)
+            return
+        committed_at = mirror.commit_date(new_sha)
+        uid = update_id(committed_at, new_sha)
+        counts = {}
+        for f in files:
+            counts[f["category"]] = counts.get(f["category"], 0) + 1
+        store.put_json(f"{MEDIA_PREFIX}/{uid}.json", {"upstreamSha": new_sha, "files": files})
+        updates = store.get_json(f"{MEDIA_PREFIX}/updates.json") or []
+        updates = [u for u in updates if u.get("id") != uid]
+        updates.append(
+            {
+                "id": uid,
+                "upstreamSha": new_sha,
+                "prevUpstreamSha": old_sha,
+                "committedAt": committed_at,
+                "detectedAt": new_state["checkedAt"],
+                "counts": dict(sorted(counts.items())),
+            }
+        )
+        updates.sort(key=lambda u: u["committedAt"], reverse=True)
+        store.put_json(f"{MEDIA_PREFIX}/updates.json", updates)
+        store.put_json(f"{PREFIX}/media-state.json", new_state)
+        print(f"Media: recorded {uid}: {len(files)} images {counts}.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--local", metavar="DIR", help="write to DIR instead of R2")
     parser.add_argument("--from", dest="old", metavar="SHA", help="previous mirror commit (default: state.json)")
     parser.add_argument("--to", dest="new", metavar="SHA", help="new mirror commit (default: mirror HEAD)")
+    parser.add_argument("--media-from", dest="media_old", metavar="SHA", help="previous asset commit (default: media-state.json)")
+    parser.add_argument("--media-to", dest="media_new", metavar="SHA", help="new asset commit (default: latest)")
+    parser.add_argument("--only", choices=["data", "media"], help="run only one of the two parts")
     args = parser.parse_args()
-    for sha in (args.old, args.new):
+    for sha in (args.old, args.new, args.media_old, args.media_new):
         if sha is not None and not re.fullmatch(r"[0-9a-f]{40}", sha):
             sys.exit(f"Not a full commit SHA: {sha!r}")
 
@@ -419,7 +543,22 @@ def main():
         store = R2Store()
     else:
         sys.exit("No R2 credentials (R2_ACCOUNT_ID etc.) and no --local DIR given.")
-    run(store, args.old, args.new)
+    # The two parts are independent: one failing doesn't stop the other,
+    # but still fails the run (so it shows up red in Actions).
+    failed = False
+    for part, fn, a, b in (("data", run, args.old, args.new), ("media", run_media, args.media_old, args.media_new)):
+        if args.only and args.only != part:
+            continue
+        try:
+            fn(store, a, b)
+        except Exception as exc:  # noqa: BLE001 -- reported, then the run fails
+            import traceback
+
+            traceback.print_exc()
+            print(f"::error::datamine {part} part failed: {exc}")
+            failed = True
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

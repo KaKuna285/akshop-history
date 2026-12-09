@@ -33,7 +33,10 @@
   // preview needs at most ~10 new files, so 60 a minute only bites on
   // abuse. namespace_id must be unique within the Cloudflare account.
   "ratelimits": [
-    { "name": "UPSTREAM_LIMITER", "namespace_id": "1003", "simple": { "limit": 60, "period": 60 } }
+    { "name": "UPSTREAM_LIMITER", "namespace_id": "1003", "simple": { "limit": 60, "period": 60 } },
+    // The same, for the datamine media gallery's images (/mirror/aa2en/,
+    // see worker/index.js): one update can list a couple of hundred.
+    { "name": "MEDIA_LIMITER", "namespace_id": "1005", "simple": { "limit": 300, "period": 60 } }
   ],
   // Bindings for preview builds (Workers Builds runs `wrangler preview` for
   // branches other than main, and fails without this block). Previews use
@@ -44,7 +47,8 @@
   "previews": {
     "r2_buckets": [{ "binding": "MIRROR", "bucket_name": "akshop-mirror" }],
     "ratelimits": [
-      { "name": "UPSTREAM_LIMITER", "namespace_id": "1004", "simple": { "limit": 60, "period": 60 } }
+      { "name": "UPSTREAM_LIMITER", "namespace_id": "1004", "simple": { "limit": 60, "period": 60 } },
+      { "name": "MEDIA_LIMITER", "namespace_id": "1006", "simple": { "limit": 300, "period": 60 } }
     ]
   }
 }

@@ -17,6 +17,11 @@ const Datamine = (function () {
     updates: () => getJson("updates.json"),
     state: () => getJson("state.json"),
     tableDiff: (updateId, table) => getJson(`updates/${encodeURIComponent(updateId)}/${encodeURIComponent(table)}.json`),
+    mediaUpdates: () => getJson("media/updates.json"),
+    media: (updateId) => getJson(`media/${encodeURIComponent(updateId)}.json`),
+    // The site Worker's commit-pinned copy of an EN client file (see
+    // worker/index.js, source "aa2en").
+    mediaUrl: (sha, path) => `/mirror/aa2en/${sha}/${path.split("/").map(encodeURIComponent).join("/")}`,
     diffUrl: (updateId, table) => `${BASE}updates/${encodeURIComponent(updateId)}/${encodeURIComponent(table)}.json`,
     formatDate: (iso) => (iso ? new Date(iso).toISOString().slice(0, 10) : "?"),
     el(tag, attrs = {}, ...children) {

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>New images &middot; Datamine</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link type="text/css" href="/css/reset.css" rel="stylesheet" />
+    <link type="text/css" href="/css/style.css" rel="stylesheet" />
+    <link type="text/css" rel="stylesheet" href="/css/all.min.css" />
+    <link type="text/css" href="/css/datamine.css" rel="stylesheet" />
+    <script type="text/javascript" src="/js/datamine-common.js" defer></script>
+    <script type="text/javascript" src="/js/datamine-media.js" defer></script>
+  </head>
+  <body ontouchstart>
+    <div id="topNav">
+      <div class="nav-left">
+        <a id="pageTitle" href="/datamine/media/">New images &middot; Datamine (EN)</a>
+      </div>
+      <div class="nav-right">
+        <a class="rightButton button iconButton" href="/datamine/" id="backButton" aria-label="Back to the datamine overview"></a>
+        <a class="rightButton button iconButton" href="/" id="homeButton" aria-label="Home"></a>
+      </div>
+    </div>
+    <div id="dmContent">
+      <div class="dmControls">
+        <label>Update <select id="dmUpdate"></select></label>
+        <input id="dmFilter" type="search" placeholder="Filter by file name or folder" />
+        <label><input type="checkbox" id="dmChangedToo" /> Include replaced files</label>
+      </div>
+      <div id="dmCategories" class="dmChips"></div>
+      <div id="dmStatus" class="dmMuted">Loading&hellip;</div>
+      <div id="dmGallery"></div>
+    </div>
+    <div id="dmLightbox" hidden>
+      <div class="dmLightboxBar">
+        <code id="dmLightboxPath"></code>
+        <a id="dmLightboxOpen" target="_blank" rel="noopener">Open original</a>
+        <button id="dmLightboxClose" class="button" aria-label="Close">&times;</button>
+      </div>
+      <img id="dmLightboxImg" alt="" />
+    </div>
+  </body>
+</html>
