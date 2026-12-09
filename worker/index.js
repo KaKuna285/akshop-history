@@ -56,9 +56,24 @@ const SOURCES = {
     recheckDays: 7,
     cacheControl: "public, max-age=86400",
   },
+  aa2en: {
+    // <commit sha>/assets/dyn/<path> -- the EN client dump (the `en` branch
+    // of the same repo), pinned to a commit: the images the datamine media
+    // page lists as new in an update (akgcc-extra-data/datamine.py). A
+    // pinned file never changes, so there's no recheck. The names are the
+    // client's own (spaces, "&", "[[en]]" folders), hence pathCheck in
+    // place of SAFE_PATH.
+    upstream: "https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/",
+    pathCheck: (path) => /^[0-9a-f]{40}\/assets\/dyn\/[^\\\u0000-\u001f]+$/.test(path),
+    allowed: [{ prefix: "", ext: ["png", "jpg"] }],
+    // One update's gallery can hold a couple of hundred new images, more
+    // than UPSTREAM_LIMITER's 60 a minute, so this source has its own.
+    limiter: "MEDIA_LIMITER",
+  },
 };
 const CONTENT_TYPES = {
   png: "image/png",
+  jpg: "image/jpeg",
   atlas: "text/plain; charset=utf-8",
   skel: "application/octet-stream",
 };
@@ -80,7 +95,8 @@ export function mirrorKey(pathname) {
   } catch {
     return null;
   }
-  if (!SAFE_PATH.test(path) || path.includes("..") || path.includes("//")) return null;
+  const pathOk = SOURCES[source].pathCheck || ((p) => SAFE_PATH.test(p));
+  if (!pathOk(path) || path.includes("..") || path.includes("//")) return null;
   const ext = path.slice(path.lastIndexOf(".") + 1);
   if (!SOURCES[source].allowed.some((a) => path.startsWith(a.prefix) && a.ext.includes(ext))) return null;
   return { source, path };
@@ -97,6 +113,7 @@ export function looksValid(ext, bytes) {
     const iend = [0x49, 0x45, 0x4e, 0x44];
     return sig.every((v, i) => b[i] === v) && iend.every((v, i) => b[b.length - 8 + i] === v);
   }
+  if (ext === "jpg") return b[0] === 0xff && b[1] === 0xd8 && b[b.length - 2] === 0xff && b[b.length - 1] === 0xd9;
   const head = new TextDecoder("utf-8", { fatal: false }).decode(b.subarray(0, 512));
   if (/^\s*[<{]/.test(head)) return false; // an HTML or JSON error body
   if (ext === "atlas") return /\.png\s*\r?\n/.test(head) && /size:\s*\d+\s*,\s*\d+/.test(head);
@@ -154,11 +171,12 @@ async function handleMirror(request, env, ctx) {
     return finish(respond(200, stored.body, path, foundCache, { "x-mirror": "r2" }));
   }
 
-  if (env.UPSTREAM_LIMITER) {
+  const limiter = env[src.limiter || "UPSTREAM_LIMITER"];
+  if (limiter) {
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
     let ok = true;
     try {
-      ok = (await env.UPSTREAM_LIMITER.limit({ key: ip })).success;
+      ok = (await limiter.limit({ key: ip })).success;
     } catch {
       // limiter unavailable: don't block real visitors
     }

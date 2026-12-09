@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Raw diffs &middot; Datamine</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link type="text/css" href="/css/reset.css" rel="stylesheet" />
+    <link type="text/css" href="/css/style.css" rel="stylesheet" />
+    <link type="text/css" rel="stylesheet" href="/css/all.min.css" />
+    <link type="text/css" href="/css/datamine.css" rel="stylesheet" />
+    <script type="text/javascript" src="/js/datamine-common.js" defer></script>
+    <script type="text/javascript" src="/js/datamine-raw.js" defer></script>
+  </head>
+  <body ontouchstart>
+    <div id="topNav">
+      <div class="nav-left">
+        <a id="pageTitle" href="/datamine/raw/">Raw diffs &middot; Datamine (EN)</a>
+      </div>
+      <div class="nav-right">
+        <a class="rightButton button iconButton" href="/datamine/" id="backButton" aria-label="Back to the datamine overview"></a>
+        <a class="rightButton button iconButton" href="/" id="homeButton" aria-label="Home"></a>
+      </div>
+    </div>
+    <div id="dmContent">
+      <div class="dmControls">
+        <label>Update <select id="dmUpdate"></select></label>
+        <span id="dmUpdateInfo" class="dmMuted"></span>
+      </div>
+      <div id="dmStatus" class="dmMuted">Loading&hellip;</div>
+      <div class="dmLayout">
+        <nav id="dmTables" aria-label="Changed tables"></nav>
+        <section id="dmTable" hidden>
+          <div class="dmControls">
+            <h2 id="dmTableName"></h2>
+            <input id="dmFilter" type="search" placeholder="Filter rows (id or text)" />
+            <label><input type="checkbox" class="dmKind" value="added" checked /> Added <span id="dmCount-added"></span></label>
+            <label><input type="checkbox" class="dmKind" value="removed" checked /> Removed <span id="dmCount-removed"></span></label>
+            <label><input type="checkbox" class="dmKind" value="changed" checked /> Changed <span id="dmCount-changed"></span></label>
+            <a id="dmDownload" class="dmMuted" download>Download JSON</a>
+          </div>
+          <div id="dmRows"></div>
+          <button id="dmMore" class="button" hidden>Show more</button>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>

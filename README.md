@@ -700,11 +700,34 @@ job in the daily workflow, next to the normal data update:
 The first run only records the current mirror commit as a baseline (past
 updates aren't backfilled); the first diff appears with the next EN update.
 
+**New images.** The same job also lists the images each EN *client*
+update adds or replaces. The client's files are dumped to the `en` branch
+of [ArknightsAssets2](https://github.com/ArknightsAssets/ArknightsAssets2),
+one commit per client update, so comparing two commits' trees (no file
+contents needed) gives the list. Only the list goes to R2
+(`datamine/en/media/`); the `/datamine/media/` gallery loads each image
+through the site Worker's `/mirror/aa2en/<commit>/<path>` route, which
+copies it into R2 the first time it's viewed (pinned to the commit, so it
+stays viewable even if the dump changes later). That route has its own
+rate limit (`MEDIA_LIMITER`, 300 new files a minute per visitor), since one
+update's gallery can hold a couple of hundred images.
+
 **Setup** (once): dashboard → R2 → Manage API tokens → create a token with
 **Object Read & Write** on the `akshop-mirror` bucket. Then add three repo
 secrets (Settings → Secrets and variables → Actions): `R2_ACCOUNT_ID`
 (your Cloudflare account id), `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`
 (from the token). Until they exist, the job is skipped with a notice.
+
+**Pages**: `/datamine/` lists the recorded updates; `/datamine/media/`
+shows one client update's new images by category and folder;
+`/datamine/raw/`
+browses one update's diffs table by table (filter by id or text, added /
+removed / changed, link to a view with `?update=<id>&table=<name>`).
+
+**Test run**: Actions → "Update banner history" → Run workflow, with
+`datamine_from` (and optionally `datamine_to`) set to full commit SHAs of
+the mirror, records that range as an update; `media_from` / `media_to` do
+the same for the image list. Such a run skips the normal data update.
 
 To try it locally without R2: `python datamine.py --local /tmp/dm`
 (writes the same files under `/tmp/dm`), or diff two specific mirror

@@ -1,0 +1,299 @@
+/* The /datamine/ pages (datamine/index.html, datamine/raw/index.html). */
+#dmContent {
+  max-width: min(100%, 1400px);
+  margin: 0 auto;
+  padding: 12px 16px 40px;
+  color: #ddd;
+  line-height: 1.4;
+}
+#dmContent h1,
+#dmContent h2 {
+  font-weight: bold;
+  margin: 0;
+}
+#dmContent h1 {
+  font-size: 1.4em;
+  margin-bottom: 8px;
+}
+#dmContent h2 {
+  font-size: 1.15em;
+}
+#dmContent a {
+  color: #8ab4f8;
+}
+.dmMuted {
+  color: #999;
+}
+.dmError {
+  color: #f28b82;
+}
+.dmControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+.dmControls select,
+.dmControls input[type="search"] {
+  background: #1d1d1d;
+  color: #eee;
+  border: 1px solid #555;
+  border-radius: 4px;
+  padding: 4px 6px;
+  font: inherit;
+}
+.dmControls input[type="search"] {
+  min-width: 240px;
+}
+.dmLayout {
+  display: grid;
+  grid-template-columns: minmax(200px, 280px) 1fr;
+  gap: 16px;
+  align-items: start;
+}
+@media (max-width: 800px) {
+  .dmLayout {
+    grid-template-columns: 1fr;
+  }
+}
+#dmTables {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  position: sticky;
+  top: 8px;
+}
+#dmTables a {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  color: #ddd;
+  text-decoration: none;
+}
+#dmTables a:hover {
+  background: #3a3a3a;
+}
+#dmTables a.active {
+  background: #444;
+  font-weight: bold;
+}
+.dmCounts {
+  display: inline-flex;
+  gap: 6px;
+  font-family: monospace;
+  font-size: 0.9em;
+}
+.dmAdded {
+  color: #81c995;
+}
+.dmRemoved {
+  color: #f28b82;
+}
+.dmChanged {
+  color: #fdd663;
+}
+.dmRow {
+  border: 1px solid #444;
+  border-left-width: 4px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  background: #2b2b2b;
+}
+.dmRow-added {
+  border-left-color: #81c995;
+}
+.dmRow-removed {
+  border-left-color: #f28b82;
+}
+.dmRow-changed {
+  border-left-color: #fdd663;
+}
+.dmRow summary {
+  cursor: pointer;
+  padding: 4px 8px;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+.dmRow summary code {
+  word-break: break-all;
+}
+.dmKindLabel {
+  color: #999;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+.dmJson {
+  margin: 0;
+  padding: 6px 8px;
+  max-height: 480px;
+  overflow: auto;
+  font-size: 0.85em;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.dmChanges {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.dmChanges th,
+.dmChanges td {
+  border-top: 1px solid #444;
+  padding: 4px 8px;
+  vertical-align: top;
+  text-align: left;
+}
+.dmChanges th:first-child,
+.dmChanges td:first-child {
+  width: 30%;
+  word-break: break-all;
+}
+.dmChanges .dmJson {
+  padding: 0;
+  max-height: 240px;
+}
+#dmMore {
+  margin-top: 8px;
+}
+.dmUpdateList {
+  border-collapse: collapse;
+  width: 100%;
+}
+.dmUpdateList th,
+.dmUpdateList td {
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 1px solid #444;
+}
+/* Same back-arrow glyph as the calendar's about page (calendar-extra.css). */
+#backButton::before {
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  content: "\f060";
+  -webkit-font-smoothing: antialiased;
+  display: inline-block;
+  font-style: normal;
+  font-variant: normal;
+  text-rendering: auto;
+  line-height: 1;
+}
+/* .button sets display, which would otherwise beat the hidden attribute. */
+#dmContent [hidden] {
+  display: none !important;
+}
+/* ---- /datamine/media/ ---- */
+.dmChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.dmChip {
+  background: #2b2b2b;
+  color: #ddd;
+  border: 1px solid #555;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+.dmChip.active {
+  background: #555;
+  border-color: #aaa;
+  font-weight: bold;
+}
+.dmFolder {
+  font-family: monospace;
+  font-size: 0.95em;
+  color: #aaa;
+  margin: 18px 0 6px;
+  word-break: break-all;
+}
+.dmGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+}
+.dmCard {
+  margin: 0;
+  background: #2b2b2b;
+  border: 1px solid #444;
+  border-radius: 4px;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.dmCard:hover,
+.dmCard:focus {
+  border-color: #8ab4f8;
+  outline: none;
+}
+.dmThumb {
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* A checkerboard, so transparent art is visible against it. */
+  background: repeating-conic-gradient(#3a3a3a 0% 25%, #303030 0% 50%) 50% / 16px 16px;
+}
+.dmThumb img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.dmImgError {
+  color: #999;
+  font-size: 0.9em;
+}
+.dmCard figcaption {
+  padding: 4px 6px;
+  font-size: 0.8em;
+  word-break: break-all;
+}
+#dmMoreMedia {
+  margin-top: 12px;
+}
+#dmLightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+#dmLightbox[hidden] {
+  display: none;
+}
+.dmLightboxBar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  color: #ddd;
+  margin-bottom: 8px;
+  max-width: 100%;
+}
+.dmLightboxBar code {
+  word-break: break-all;
+}
+.dmLightboxBar a {
+  color: #8ab4f8;
+  white-space: nowrap;
+}
+#dmLightboxImg {
+  max-width: 100%;
+  max-height: calc(100vh - 80px);
+  object-fit: contain;
+  background: repeating-conic-gradient(#3a3a3a 0% 25%, #303030 0% 50%) 50% / 16px 16px;
+}
+.dmSection {
+  margin-top: 24px !important;
+}
+#dmContent > h2 {
+  margin: 8px 0;
+}
