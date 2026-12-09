@@ -71,6 +71,9 @@ const SOURCES = {
     limiter: "MEDIA_LIMITER",
   },
 };
+// The CN client dump (the `cn` branch): same repo and rules, its own R2
+// folder so the two servers' copies stay apart.
+SOURCES.aa2cn = SOURCES.aa2en;
 const CONTENT_TYPES = {
   png: "image/png",
   jpg: "image/jpeg",

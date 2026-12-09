@@ -1,7 +1,7 @@
-// /datamine/media/: the images an EN client update added (or replaced),
+// /datamine/media/: the images a client update added (or replaced),
 // as a gallery grouped by category and folder. Lists come from
 // akgcc-extra-data/datamine.py's media part; the images themselves load
-// through the site Worker's /mirror/aa2en/ route.
+// through the site Worker's /mirror/aa2<server>/ route.
 // State in the query string: ?update=<id>&cat=<category>&q=<filter>&changed=1
 (function () {
   const { el } = Datamine;
@@ -40,7 +40,7 @@
   // "assets/dyn/[[en]]/ui/gacha/double_en_42_0_9/bk.png" -> folder
   // "ui/gacha/double_en_42_0_9", name "bk.png"
   function split(path) {
-    const rel = path.replace(/^assets\/dyn\//, "").replace(/^\[\[en\]\]\//, "");
+    const rel = path.replace(/^assets\/dyn\//, "").replace(/^\[\[\w+\]\]\//, "");
     const i = rel.lastIndexOf("/");
     return { folder: i < 0 ? "" : rel.slice(0, i), name: rel.slice(i + 1) };
   }
@@ -195,7 +195,7 @@
       return;
     }
     if (!updates.length) {
-      status("No client updates recorded yet. New images show up here with the next EN client update.");
+      status(`No client updates recorded yet. New images show up here with the next ${Datamine.SERVER_NAME} client update.`);
       return;
     }
     for (const u of updates) {

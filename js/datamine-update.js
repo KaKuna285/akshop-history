@@ -1,4 +1,4 @@
-// /datamine/update/?id=<update id>: one EN game-data update as readable
+// /datamine/update/?id=<update id>: one game-data update as readable
 // notes -- new operators, skins, banners, events, enemies, items and balance
 // changes -- from the summary.json akgcc-extra-data/datamine_summary.py
 // writes, with art matched by file name from the image list of the client
@@ -88,7 +88,11 @@
         el(
           "div",
           {},
-          el("a", { class: "dmEntryTitle", href: `/operator/?id=${encodeURIComponent(o.id)}`, text: o.name || o.id }),
+          // The operator pages only know EN operators; CN shows the name
+          // with its English appellation instead.
+          Datamine.SERVER === "en"
+            ? el("a", { class: "dmEntryTitle", href: `/operator/?id=${encodeURIComponent(o.id)}`, text: o.name || o.id })
+            : el("span", { class: "dmEntryTitle", text: [o.name || o.id, o.appellation].filter(Boolean).join(" · ") }),
           el("div", { class: "dmStars", text: stars(o.rarity) }),
           el("div", { class: "dmMuted", text: [PROFESSIONS[o.profession] || o.profession, o.subProfessionId].filter(Boolean).join(" · ") }),
           o.itemUsage ? el("div", { class: "dmBlurb", text: o.itemUsage }) : "",
@@ -142,7 +146,7 @@
           el("div", { class: "dmEntryTitle", text: b.name || b.id }),
           el("div", { class: "dmMuted", text: `${b.id} · ${b.ruleType || ""}` }),
           el("div", { text: `${fmtTime(b.openTime)} – ${fmtTime(b.endTime)}` }),
-          el("a", { href: `/datamine/media/?update=${encodeURIComponent(mediaIndex?.id || "")}&cat=banners&q=${encodeURIComponent(id)}`, text: "All banner images" }),
+          el("a", { href: Datamine.href("/datamine/media/", { update: mediaIndex?.id, cat: "banners", q: id }), text: "All banner images" }),
         ),
       );
     });
@@ -285,7 +289,7 @@
     box.hidden = true;
     box.replaceChildren();
     try {
-      const res = await fetch(`/datamine/notes/${encodeURIComponent(id)}.md`);
+      const res = await fetch(Datamine.notesUrl(id));
       if (!res.ok) return;
       const text = await res.text();
       if (!text.trim() || params.get("id") !== id) return;
@@ -343,8 +347,8 @@
     }
     if (params.get("id") !== update.id) return;
     const links = $("dmLinks");
-    links.replaceChildren(el("a", { href: `/datamine/raw/?update=${encodeURIComponent(update.id)}`, text: "Raw diffs" }));
-    if (mediaIndex) links.append(" · ", el("a", { href: `/datamine/media/?update=${encodeURIComponent(mediaIndex.id)}`, text: "All new images" }));
+    links.replaceChildren(el("a", { href: Datamine.href("/datamine/raw/", { update: update.id }), text: "Raw diffs" }));
+    if (mediaIndex) links.append(" · ", el("a", { href: Datamine.href("/datamine/media/", { update: mediaIndex.id }), text: "All new images" }));
 
     if (!summary) {
       $("dmStatus").textContent = "There's no readable summary for this update yet; the raw diffs have everything.";
@@ -370,7 +374,7 @@
         el(
           "li",
           {},
-          el("a", { href: `/datamine/raw/?update=${encodeURIComponent(update.id)}&table=${encodeURIComponent(table)}`, text: table }),
+          el("a", { href: Datamine.href("/datamine/raw/", { update: update.id, table }), text: table }),
           ` +${c.added} −${c.removed} ~${c.changed}`,
         ),
       );

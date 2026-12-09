@@ -1,4 +1,4 @@
-// /datamine/: the recorded EN updates -- game-data diffs and new images.
+// /datamine/: the recorded updates for one server -- game-data diffs and new images.
 (function () {
   const { el } = Datamine;
 
@@ -14,7 +14,7 @@
     if (!updates.length) {
       const state = await Datamine.state().catch(() => null);
       status.textContent = state
-        ? `No updates recorded yet. Watching from data version ${state.dataVersion}; the first diff appears with the next EN game update.`
+        ? `No updates recorded yet. Watching from data version ${state.dataVersion}; the first diff appears with the next ${Datamine.SERVER_NAME} game update.`
         : "No datamine data yet.";
       return;
     }
@@ -32,9 +32,9 @@
           el(
             "td",
             {},
-            el("a", { href: `/datamine/update/?id=${encodeURIComponent(u.id)}`, text: "Notes" }),
+            el("a", { href: Datamine.href("/datamine/update/", { id: u.id }), text: "Notes" }),
             " \u00b7 ",
-            el("a", { href: `/datamine/raw/?update=${encodeURIComponent(u.id)}`, text: "Raw diffs" }),
+            el("a", { href: Datamine.href("/datamine/raw/", { update: u.id }), text: "Raw diffs" }),
           ),
         ),
       );
@@ -52,7 +52,7 @@
       return;
     }
     if (!updates.length) {
-      status.textContent = "No client updates recorded yet. New images show up with the next EN client update.";
+      status.textContent = `No client updates recorded yet. New images show up with the next ${Datamine.SERVER_NAME} client update.`;
       return;
     }
     status.hidden = true;
@@ -68,7 +68,7 @@
           el("td", { text: Datamine.formatDate(u.committedAt) }),
           el("td", { text: String(total) }),
           el("td", { text: counts.slice(0, 4).map(([c, n]) => `${c} ${n}`).join(", ") }),
-          el("td", {}, el("a", { href: `/datamine/media/?update=${encodeURIComponent(u.id)}`, text: "Gallery" })),
+          el("td", {}, el("a", { href: Datamine.href("/datamine/media/", { update: u.id }), text: "Gallery" })),
         ),
       );
     }
