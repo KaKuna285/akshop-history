@@ -17,8 +17,8 @@
 "en": "0011/Speed Series/XI",
 "g": "cece0b6a2e"
 },
-"1102生日糕点": {
-"en": "1102 Birthday Cakes",
+"1103生日糕点": {
+"en": "1103 Birthday Cakes",
 "g": "cece0b6a2e"
 },
 "2026感谢庆典物资补给": {
@@ -43,6 +43,18 @@
 },
 "S.E.E.S.队长": {
 "en": "S.E.E.S. Captain",
+"g": "cece0b6a2e"
+},
+"α类新年寻访凭证": {
+"en": "Class α New Year Visit Voucher",
+"g": "cece0b6a2e"
+},
+"β类新年寻访凭证": {
+"en": "Type β New Year Visit Voucher",
+"g": "cece0b6a2e"
+},
+"γ类新年寻访凭证": {
+"en": "Category γ New Year Visit Voucher",
 "g": "cece0b6a2e"
 },
 "“不准走！”": {
@@ -83,10 +95,6 @@
 },
 "“慢慢走~”": {
 "en": "\"Take your time~\"",
-"g": "cece0b6a2e"
-},
-"“我睡过了”": {
-"en": "\"I overslept.\"",
 "g": "cece0b6a2e"
 },
 "“拾秋实”": {
@@ -253,10 +261,6 @@
 "en": "Whispered Moments",
 "g": "cece0b6a2e"
 },
-"作战指导录像": {
-"en": "Operational Guidance Video",
-"g": "cece0b6a2e"
-},
 "使自身炼金单元影响范围内地面敌人的物理和法术命中率-10%<@ba.talpu>（-1%）</>；若敌人重量大于等于3，改为物理和法术命中率-15%<@ba.talpu>（-2%）</>": {
 "en": "Reduces the physical and magical hit rates of ground enemies within the range of your Alchemy unit by 10% <@ba.talpu>(-1%)</>; if the enemy's weight is 3 or greater, this effect is changed to a 15% <@ba.talpu>(-2%)</> reduction in physical and magical hit rates.",
 "g": "cece0b6a2e"
@@ -385,10 +389,6 @@
 "en": "The Young Lady's Discernment",
 "g": "cece0b6a2e"
 },
-"协防术式": {
-"en": "Cooperative Defense Spells",
-"g": "cece0b6a2e"
-},
 "卡尔顿一箩筐": {
 "en": "A whole bunch of Carltons",
 "g": "cece0b6a2e"
@@ -513,22 +513,6 @@
 "en": "You may use one Mary Ann, which can be deployed on the ground within 4 squares around you; while Mary Ann is on the field, attacks deal an additional 60% <@ba.talpu>(+5%)</> of your ATK as Physical damage.",
 "g": "cece0b6a2e"
 },
-"可以使用一个持续20秒的结构性原理，拥有独立的再部署时间": {
-"en": "You can use a 20-second structural principle with a separate Redeployment Time.",
-"g": "cece0b6a2e"
-},
-"可以使用一个持续30秒的结构性原理，拥有独立的再部署时间": {
-"en": "You can use a structural principle that lasts 30 seconds and has a separate Redeployment Time.",
-"g": "cece0b6a2e"
-},
-"可以使用一个持续30秒的结构性原理，拥有独立的再部署时间；在【沉沦者的黑流树海】中，结构性原理的持续时间无限": {
-"en": "You can use a Structural Principle with a duration of 30 seconds and its own Redeployment Time; in 【The Black Current Forest of the Fallen】, the Structural Principle has a duration that is infinite.",
-"g": "cece0b6a2e"
-},
-"可以使用一个持续30秒的结构性原理，拥有独立的再部署时间；在【沉沦者的黑流树海】中，结构性原理的持续时间无限，5秒内未受到伤害后每秒获得4%最大生命的<$ba.barrier>屏障</>（上限为最大生命的20%）": {
-"en": "You can use a Structural Principle with a 30-second duration and separate Redeployment Time; in 【The Black Current Forest of the Fallen】, the Structural Principle has an unlimited duration, and if you take no damage for 5 seconds, you gain <$ba.barrier>a Barrier</> equal to 4% of your maximum health per second (capped at 20% of your maximum health).",
-"g": "cece0b6a2e"
-},
 "可以攻击到<@ba.kw>较远敌人</>，攻击自身未阻挡的敌人时攻击力提升至<@ba.kw>{atk_scale:0%}</>": {
 "en": "Can attack <@ba.kw>enemies</> at <@ba.kw>a greater distance</>; when attacking enemies that are not blocking, ATK increases to<@ba.kw>{atk_scale:0%}</>",
 "g": "cece0b6a2e"
@@ -635,10 +619,6 @@
 },
 "在<@ba.kw>集成战略</>中，首次部署时降低50%部署费用，且在倒下时仅一次立即重新部署": {
 "en": "Under the <@ba.kw>integration strategy</>, DP Cost is reduced by 50% during the initial deployment, and in the event of a failure, the system is immediately redeployed just once.",
-"g": "cece0b6a2e"
-},
-"在【沉沦者的黑流树海】中，攻击被自身或召唤物阻挡的敌人时攻击力提升至150%": {
-"en": "In 【The Black Current Forest of the Fallen】, ATK increases to 150% when attacking enemies whose attacks are blocked by yourself or your Summoned creatures.",
 "g": "cece0b6a2e"
 },
 "在场时向待部署区中加入“风雪之眼”，且使待部署区按照部署费用排列；位于“风雪之眼”左侧的干员与自身初始技力+4，攻击力+10%，下次再部署时间-25%，且撤退后部署费用的增加上限减少25%": {
@@ -885,16 +865,8 @@
 "en": "The Qualities of a Craftsman",
 "g": "cece0b6a2e"
 },
-"工程学十字星": {
-"en": "Engineering Doji",
-"g": "cece0b6a2e"
-},
 "幻梦奇境": {
 "en": "Fantasy Wonderland",
-"g": "cece0b6a2e"
-},
-"底绒舞会": {
-"en": "The Bottom-Fiber Ball",
 "g": "cece0b6a2e"
 },
 "座浅": {
@@ -1021,10 +993,6 @@
 "en": "Scavenger",
 "g": "cece0b6a2e"
 },
-"持续时间无限": {
-"en": "Infinite duration",
-"g": "cece0b6a2e"
-},
 "指尖的光": {
 "en": "Light at My Fingertips",
 "g": "cece0b6a2e"
@@ -1141,20 +1109,12 @@
 "en": "ATK <@ba.vup>+{atk:0%}</>, ASPD <@ba.vup>+{attack_speed}</>, attacks<@ba.vup>{attack@max_target}</> multiple targets simultaneously; when Mary Ann is on the field, your attacks reduce the target's DEF<@ba.vup>{attack@def:0%}</> by [value] for [duration] <@ba.vup>{attack@buff_duration}</>seconds.",
 "g": "cece0b6a2e"
 },
-"攻击力<@ba.vup>+{atk:0%}</>，攻击间隔<@ba.vdown>大幅增大</>，攻击变为对十字范围内所有敌人造成攻击力<@ba.vup>{attack@atk_scale:0%}</>的法术伤害，可攻击结构性原理阻挡的目标\\n结构性原理向前方冲锋，碰到敌人或高台时对范围内所有敌人造成机械师攻击力<@ba.vup>{atk_scale:0%}</>的物理伤害并停下，周围的敌人获得逐渐衰减的50%的<$ba.weaken>虚弱</>效果": {
-"en": "ATK +<@ba.vup>{atk:0%}</>; Attack Interval significantly increased; attacks now deal Arts damage equal to ATK<@ba.vup>{attack@atk_scale:0%}</> to all enemies within a cross-shaped area. Can charge forward through targets\\n that block based on structural principles; upon hitting an enemy or a raised platform, deals Physical damage equal to the Mechanist’s <@ba.vup>{atk_scale:0%}</>ATK to all enemies within range and comes to a stop;enemies nearby are afflicted with a 50% <$ba.weaken>Weakness</> effect that gradually fades.",
-"g": "cece0b6a2e"
-},
 "攻击力<@ba.vup>+{atk:0%}</>，生命上限<@ba.vup>+{max_hp:0%}</>，将受到的物理与法术伤害的<@ba.vup>{damage_resistance:0%}</>转化为一半的<$ba.dt.rampage>狂躁损伤</>，同时攻击阻挡的所有敌人，每次攻击额外造成相当于攻击力<@ba.vup>{attack@ep_damage_ratio:0%}</>的<$ba.dt.rampage2>狂躁损伤</>": {
 "en": "ATK +<@ba.vup>{atk:0%}</>, Max HP +<@ba.vup>{max_hp:0%}</>; <@ba.vup>{damage_resistance:0%}</>converts half of all Physical and Arts damage taken into <$ba.dt.rampage>Rage damage</>, while striking all enemies blocked by the attack; each attack deals additional <$ba.dt.rampage2>Rage damage</> equal to <@ba.vup>{attack@ep_damage_ratio:0%}</>ATK.",
 "g": "cece0b6a2e"
 },
 "攻击力<@ba.vup>+{atk:0%}</>，立刻回收玛丽·安并刷新其再部署时间": {
 "en": "ATK <@ba.vup>+{atk:0%}</>; immediately recall Mary Ann and reset her Redeployment Time",
-"g": "cece0b6a2e"
-},
-"攻击力<@ba.vup>+{atk:0%}</>，自身和结构性原理立刻获得最大生命<@ba.vup>{hp_ratio:0%}</>的<$ba.barrier>屏障</>，<$ba.barrier>屏障</>被摧毁时对周围敌人造成攻击力<@ba.vup>{atk_scale:0%}</>的法术伤害和<@ba.vup>{not_combat}</>秒的<$ba.tremble>战栗</>，并消耗1发弹药再次获得<$ba.barrier>屏障</>\\n<@ba.rem>攻击装有{trigger_time}发弹药，打完后结束（可随时停止技能）</>": {
-"en": "ATK +<@ba.vup>{atk:0%}</>. You and Structural Principle immediately gain <$ba.barrier>a Barrier</> equal to your maximum <@ba.vup>{hp_ratio:0%}</>health. When the Barrier is destroyed, it deals Arts damage equal to your <@ba.vup>{atk_scale:0%}</>ATK to surrounding enemies and inflicts <$ba.tremble>a</> <@ba.vup>{not_combat}</>1-second <$ba.tremble>Shudder effect</>. Consuming 1 round of ammunition restores <$ba.barrier>the Barrier</>\\n<@ba.rem>. The skill is equipped with {trigger_time}rounds of ammunition and ends when they are depleted (you may stop the skill at any time).</>",
 "g": "cece0b6a2e"
 },
 "攻击力<@ba.vup>+{atk:0%}</>，防御力<@ba.vup>+{def:0%}</>，同时攻击并以<@ba.vup>小力度</>推动所有阻挡的敌人": {
@@ -1357,10 +1317,6 @@
 "en": "The attack deals Arts damage; when Arts damage is dealt, it inflicts an additional 8% <@ba.talpu>(+2%)</> <$ba.dt.burning2>Burn Damage</>; after 3 seconds without attacking, Arts and Elemental damage gradually increase (up to a maximum of 12% <@ba.talpu>(+3%)</>, decaying with each attack).",
 "g": "cece0b6a2e"
 },
-"攻击间隔<@ba.vdown>增大</>，攻击变为<@ba.vup>五连击</>的群体攻击，每次造成攻击力<@ba.vup>{attack@atk_scale:0%}</>的范围物理伤害\\n<@ba.rem>攻击装有{attack@trigger_time}发弹药，打完后结束（可随时停止技能）</>": {
-"en": "The Attack Interval increases, and the attack becomes <@ba.vup>a five-hit</> area-of-effect attack, dealing a range of Physical damage\\n equal to the <@ba.vup>{attack@atk_scale:0%}</>ATK each time<@ba.rem>. The skill is equipped{attack@trigger_time} with a set number of rounds and ends once they are all used up (you can stop the skill at any time).</>",
-"g": "cece0b6a2e"
-},
 "攻击间隔<@ba.vup>小幅缩短</>，攻击力<@ba.vup>+{atk:0%}</>，攻击改为驱使驮兽，驮兽每经过一格对敌人造成的伤害额外提高<@ba.vup>12%</>（最高额外提高<@ba.vup>48%</>）": {
 "en": "Attack Interval <@ba.vup>is</> slightly <@ba.vup>reduced</>; ATK is increased<@ba.vup>{atk:0%}</>; the attack now involves riding a mount, and the damage dealt to enemies <@ba.vup>increases by an</> additional <@ba.vup>12%</> for every square the mount travels (up to a maximum additional <@ba.vup>increase of 48%</>).",
 "g": "cece0b6a2e"
@@ -1427,10 +1383,6 @@
 },
 "时代/LIX": {
 "en": "Times/LIX",
-"g": "cece0b6a2e"
-},
-"时代/LVI": {
-"en": "Times/LVI",
 "g": "cece0b6a2e"
 },
 "时代/LVII": {
@@ -1503,14 +1455,6 @@
 },
 "机械工学": {
 "en": "Mechanical Engineering",
-"g": "cece0b6a2e"
-},
-"机械师特勤证章": {
-"en": "Mechanist Special Operations Badge",
-"g": "cece0b6a2e"
-},
-"机械师的信物": {
-"en": "The Mechanist's Token",
 "g": "cece0b6a2e"
 },
 "来日欢歌": {
@@ -1601,10 +1545,6 @@
 "en": "Hot Spring Resort Experience Voucher",
 "g": "cece0b6a2e"
 },
-"源流样本": {
-"en": "Source Samples",
-"g": "cece0b6a2e"
-},
 "源远流长": {
 "en": "A Long and Rich History",
 "g": "cece0b6a2e"
@@ -1623,10 +1563,6 @@
 },
 "溯光星源与周围4格的干员获得8%<$ba.magicarcane>术法充盈</>，攻击范围内的敌人受到12%<@ba.talpu>（+2%）</>的<$ba.fragile>脆弱</>效果，敌人在溯光星源的攻击范围内停留超过6秒后，<$ba.fragile>脆弱</>效果提升至20%<@ba.talpu>（+2%）</>": {
 "en": "Astgenne the Lightchaser and Operators within 4 grid spaces of it gain 8% <$ba.magicarcane>Elemental Charge</>. Enemies within its attack range are afflicted with a 12% <@ba.talpu>(+2%)</> <$ba.fragile>Fragile</> effect. If enemies remain within \"Astgenne the Lightchaser’s\" attack range for more than 6 seconds, the <$ba.fragile>Fragile</> effect increases to 20% <@ba.talpu>(+2%).</>",
-"g": "cece0b6a2e"
-},
-"演化算子": {
-"en": "Evolutionary Operators",
 "g": "cece0b6a2e"
 },
 "潜水作业": {
@@ -1709,10 +1645,6 @@
 "en": "Land of Life/XII",
 "g": "cece0b6a2e"
 },
-"生命方程": {
-"en": "The Equation of Life",
-"g": "cece0b6a2e"
-},
 "生死定夺": {
 "en": "A Matter of Life and Death",
 "g": "cece0b6a2e"
@@ -1751,10 +1683,6 @@
 },
 "神明的惦念": {
 "en": "The Gods' Remembrance",
-"g": "cece0b6a2e"
-},
-"神秘片场黑影": {
-"en": "Mysterious Shadows on a Film Set",
 "g": "cece0b6a2e"
 },
 "科技与传统仪式": {
@@ -1873,10 +1801,6 @@
 "en": "Makoto Yuki's Token",
 "g": "cece0b6a2e"
 },
-"结构性原理": {
-"en": "Structural Principles",
-"g": "cece0b6a2e"
-},
 "绝不妥协": {
 "en": "No Compromises",
 "g": "cece0b6a2e"
@@ -1921,24 +1845,12 @@
 "en": "Public Lecture",
 "g": "cece0b6a2e"
 },
-"聚类分析": {
-"en": "Cluster Analysis",
-"g": "cece0b6a2e"
-},
 "胜算": {
 "en": "Chances of Success",
 "g": "cece0b6a2e"
 },
 "自身与援军造成伤害时附带相当于<@ba.kw>12%</>伤害的<$ba.dt.erosion2>侵蚀损伤</>": {
 "en": "When you or your reinforcements deal damage, it inflicts <$ba.dt.erosion2>Corrosion Damage</> equal to <@ba.kw>12%</> of the damage dealt.",
-"g": "cece0b6a2e"
-},
-"自身和结构性原理部署时获得最大生命30%的<$ba.barrier>屏障</>；来自自身的<$ba.barrier>屏障</>可以抵挡超额的伤害": {
-"en": "When deployed, this ability grants <$ba.barrier>a Barrier</> equal to 30% of your maximum health; <$ba.barrier>the Barrier</> granted by this ability can absorb excess damage.",
-"g": "cece0b6a2e"
-},
-"自身和结构性原理部署时获得最大生命40%<@ba.talpu>（+10%）</>的<$ba.barrier>屏障</>；来自自身的<$ba.barrier>屏障</>可以抵挡超额的伤害": {
-"en": "When deployed, gains <$ba.barrier>a Barrier</> equal to 40% <@ba.talpu>(+10%)</> of maximum health based on personal and structural principles; <$ba.barrier>the Barrier</> derived from personal principles can absorb excess damage.",
 "g": "cece0b6a2e"
 },
 "自身处于元素损伤爆发期间，每秒回复自身2%的最大生命值，若为<$ba.dt.rampage>狂躁损伤</>爆发，则改为3%的最大生命值": {
@@ -2201,16 +2113,8 @@
 "en": "When you enter the Reception Room, your Clue gathering speed increases <@cc.vup>by 20%, and</> your Morale decreases <@cc.vdown>by 1</> every hour<@cc.vup>.</>",
 "g": "cece0b6a2e"
 },
-"进驻制造站时，<@cc.kw>作战记录</>类配方的生产力<@cc.vup>+30%</>": {
-"en": "When entering a Factory, productivity for <@cc.kw>Battle Record</> recipes <@cc.vup>increases by 30%.</>",
-"g": "cece0b6a2e"
-},
 "进驻制造站时，生产力<@cc.vup>+20%</>，基建内（不包含副手）每有1名<$cc.tag.sees><@cc.kw>S.E.E.S.</></>干员（最多<@cc.kw>4</>名），生产力额外<@cc.vup>+5%</>": {
 "en": "When stationed at a Factory, productivity <@cc.vup>increases by 20%.</> For each S<$cc.tag.sees><@cc.kw>.E.E.S.</></> Operator (excluding deputies) present within the facility (up to 4 Operators), productivity increases by <@cc.vup>an additional 5%.</>",
-"g": "cece0b6a2e"
-},
-"进驻制造站时，若单次工作时长达到<@cc.vup>12</>小时，生产力<@cc.vup>+10%</>": {
-"en": "When working at a Factory, if a single shift lasts <@cc.vup>12</> hours, productivity <@cc.vup>increases by 10%.</>",
 "g": "cece0b6a2e"
 },
 "进驻加工站加工<@cc.kw>手性屈光体</>或<@cc.kw>重相位对映体</>时，副产品的产出概率提升<@cc.vup>90%</>": {
@@ -2495,10 +2399,6 @@
 },
 "防御力+23": {
 "en": "DEF +23",
-"g": "cece0b6a2e"
-},
-"防御力+28": {
-"en": "DEF +28",
 "g": "cece0b6a2e"
 },
 "阻挡敌人时，自身造成的元素损伤提升<@ba.kw>15%</>": {
