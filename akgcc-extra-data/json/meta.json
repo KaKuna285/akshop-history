@@ -1,36 +1,36 @@
 {
- "generatedAt": "2026-12-25T07:04:01.464707+00:00",
+ "generatedAt": "2026-12-26T07:04:04.536580+00:00",
  "ok": true,
  "problemRuns": 0,
  "steps": {
   "shop": {
    "label": "Shop history",
    "outcome": "success",
-   "lastSuccess": "2026-12-25T07:04:01.464707+00:00"
+   "lastSuccess": "2026-12-26T07:04:04.536580+00:00"
   },
   "operators": {
    "label": "Operator release dates",
    "outcome": "success",
-   "lastSuccess": "2026-12-25T07:04:01.464707+00:00"
+   "lastSuccess": "2026-12-26T07:04:04.536580+00:00"
   },
   "events": {
    "label": "Event calendar",
    "outcome": "success",
-   "lastSuccess": "2026-12-25T07:04:01.464707+00:00"
+   "lastSuccess": "2026-12-26T07:04:04.536580+00:00"
   },
   "gamedata": {
    "label": "Game data",
    "outcome": "success",
-   "lastSuccess": "2026-12-25T07:04:01.464707+00:00"
+   "lastSuccess": "2026-12-26T07:04:04.536580+00:00"
   }
  },
  "counts": {
   "shopOperatorsEN": 272,
   "shopOperatorsCN": 285,
   "operatorDates": 473,
-  "operatorENDates": 424,
+  "operatorENDates": 426,
   "events": 238,
-  "eventsWithSkins": 203,
+  "eventsWithSkins": 204,
   "gameDataOperatorsEN": 421,
   "gameDataOperatorsCN": 441
  },
